@@ -2,7 +2,7 @@ export const glossary = {
   GET: ['Ground elapsed time', 'The mission clock starts at launch. Read its three groups as hours, minutes and seconds. The hours keep counting past 24.'],
   PDI: ['Powered descent initiation', 'The moment Eagle fired its engine to slow down for landing. Program P63 began the braking phase.'],
   AGC: ['Apollo Guidance Computer', 'A small computer that tracked where the spacecraft was, worked out where to go and helped steer it. Columbia and Eagle each carried one.'],
-  rope: ['Rope memory', 'Permanent storage woven by hand and machine. A wire passing through a tiny magnetic ring or going around it encoded a one or a zero.'],
+  rope: ['Rope memory', 'Permanent storage woven by hand and machine. A sense wire through a tiny magnetic ring encoded a one. A wire passing outside the ring encoded a zero.'],
   ROM: ['Read-only memory', 'The computer’s permanent instruction book. Turning off the power didn’t erase it, and astronauts couldn’t rewrite it in flight.'],
   RAM: ['Random-access memory', 'The computer’s working space. It could read and change numbers here, like writing on a scratch pad.'],
   KB: ['Kilobyte', 'About a thousand bytes, a unit of digital storage. Our rounded sizes count two bytes per Apollo memory word, including its error-checking bit.'],

@@ -8,7 +8,7 @@ Follow Apollo 11 from launch to splashdown, operate the guidance computers on Co
 2. Open the disk image, drag **Apollo 11 Explorer** into **Applications**, then eject the image.
 3. Launch the app from Applications. The Mac build uses a local (ad hoc) signature. Apple hasn’t verified the developer or notarized the app. If macOS blocks it, review the warning and only proceed if you trust the download. See [Apple’s guide to opening downloaded apps](https://support.apple.com/en-us/102445).
 
-Use **⌘1** through **⌘6** to switch between Journey, Computers, Moon & Orbits, Toys, Code Tour and About & Credits.
+Use **⌘1** through **⌘7** to switch between Journey, Computers, Moon & Orbits, Toys, Code Tour, About & Credits and Inside the Computer.
 
 ## Run locally
 
@@ -20,11 +20,13 @@ npm run build
 npm start
 ```
 
-For browser development, use `npm run dev`. Rebuild after renderer changes before launching Electron. Run `npm run test:computers`, `npm run test:orbits`, `npm run test:toys` and, with a display and a current build, `npm run test:electron`.
+For browser development, use `npm run dev`. Rebuild after renderer changes before launching Electron. Run `npm run test:computer`, `npm run test:computers`, `npm run test:orbits`, `npm run test:toys` and, with a display and a current build, `npm run test:electron`.
 
 On macOS, `npm run dist:mac` builds the universal DMG in `release/`. The **Build macOS DMG** workflow also produces a downloadable artifact on manual runs. Pushing a `v*` tag publishes the DMG to a GitHub Release. The filename uses the version in `package.json`.
 
 ## What runs on the computer?
+
+**Inside the Computer** lets you separate the Block II trays, inspect modules, follow a rope read and weave a 15-bit word. Try writing erasable memory or trace the instructions that light Eagle’s PROG warning. The 3D model and slowed signals are simplified.
 
 **Computers → Cheat sheet** opens the live Apollo Guidance Computer emulator, yaAGC in WebAssembly. Key presses reach reconstructed builds of the original Comanche055 and Luminary099 programs, which drive the display and lamps. The emulator has no spacecraft sensors attached.
 

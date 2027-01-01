@@ -53,7 +53,7 @@ function navigate(page) {
 function applicationMenu() {
   const pages = [
     ['journey', 'Journey'], ['computers', 'Computers'], ['orbits', 'Moon & Orbits'],
-    ['toys', 'Toys'], ['code', 'Code Tour'], ['about', 'About & Credits'],
+    ['toys', 'Toys'], ['code', 'Code Tour'], ['about', 'About & Credits'], ['computer', 'Inside the Computer'],
   ]
   const separator = { type: 'separator' }
   const about = { label: 'About ' + app.name, click: () => app.showAboutPanel() }

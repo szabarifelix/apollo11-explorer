@@ -39,11 +39,21 @@ async function smoke(win) {
   }
 
   await visible('.hero')
-  for (const [index, id] of ['journey', 'computers', 'orbits', 'toys', 'code', 'about'].entries()) {
+  for (const [index, id] of ['journey', 'computers', 'orbits', 'toys', 'code', 'about', 'computer'].entries()) {
     assert.equal(Menu.getApplicationMenu().getMenuItemById(id).accelerator, 'CmdOrCtrl+' + (index + 1))
   }
   assert.ok(await evaluate("isSecureContext && !window.require && !window.process && !!window.apollo"))
-  assert(![...assets].some(path => /yaagc\/|listings-|three-(core|renderer)-|regolith-|blue-marble-/.test(path)))
+  assert.equal(new URL(win.webContents.getURL()).protocol, 'apollo:')
+  assert(![...assets].some(path => /yaagc\/|listings-|\/Computer-|three-(core|renderer)-|regolith-|blue-marble-/.test(path)))
+  await visible('.actions a[href="#/computers?craft=cm&chapter=1"]')
+  await visible('.actions a[href="#/code/self-check?chapter=1"]')
+  await click('.actions a[href="#/computer?chapter=1"]')
+  await visible('.agc-parts')
+  await visible('#navigation a[aria-current][href="#/computer?chapter=1"]')
+  await until(() => [...assets].some(path => /\/Computer-.*\.js$/.test(path)))
+  assert(![...assets].some(path => /yaagc\/|listings-|regolith-|blue-marble-/.test(path)))
+  await click('.agc-lab .back')
+  await visible('#chapters li:first-child [aria-current]')
   await click('a[href="#/journey/6"]')
   await visible('#chapters li:nth-child(6) [aria-current]')
   await click('.glossary-btn')
@@ -114,7 +124,12 @@ async function smoke(win) {
   menu('orbits')
   // Hosted CI runners can have no GPU. The app then shows its WebGL fallback,
   // which is acceptable there; a working WebGL 2 canvas is still required when WebGL is available.
-  const webglAvailable = await evaluate("!!document.createElement('canvas').getContext('webgl2')")
+  const webglAvailable = await evaluate(`(() => {
+    const gl = document.createElement('canvas').getContext('webgl2')
+    gl?.getExtension('WEBGL_lose_context')?.loseContext()
+    return !!gl
+  })()`)
+  if (app.commandLine.hasSwitch('disable-webgl')) assert.equal(webglAvailable, false)
   if (webglAvailable) {
     await until("document.querySelector('canvas')?.getContext('webgl2')?.drawingBufferWidth > 300")
     await until(() => ['three-core-', 'three-renderer-', 'regolith-', 'blue-marble-'].every(name =>
@@ -126,6 +141,106 @@ async function smoke(win) {
       [...assets].some(path => path.startsWith('/assets/' + name))))
     console.log('WebGL 2 unavailable on this machine; orbits view showed its fallback and the timeline stayed usable.')
   }
+
+  menu('computer')
+  await visible('.agc-parts')
+  assert.equal(await evaluate('location.hash'), '#/computer?chapter=6')
+  if (webglAvailable) {
+    const labReady = "document.querySelector('.agc-canvas canvas')?.getContext('webgl2')?.drawingBufferWidth > 300"
+    await until(labReady)
+    // Context loss after mounting exercises a different cleanup path from
+    // starting with WebGL disabled. The fallback must survive that cleanup.
+    const canLose = await evaluate(`(() => {
+      const gl = document.querySelector('.agc-canvas canvas').getContext('webgl2')
+      const extension = gl.getExtension('WEBGL_lose_context')
+      extension?.loseContext()
+      return !!extension
+    })()`)
+    if (canLose) {
+      await visible('.agc-stage .no-webgl button')
+      await click('.agc-stage .no-webgl button')
+      await until(labReady)
+    }
+    await click('.agc-assembly button:last-child')
+    await visible('.agc-assembly button:last-child[aria-pressed="true"]')
+    await click('.agc-assembly button:first-child')
+    await visible('.agc-assembly button:first-child[aria-pressed="true"]')
+    await evaluate("window.__labGL = document.querySelector('.agc-canvas canvas').getContext('webgl2'); true")
+  } else {
+    await visible('.agc-stage .no-webgl button')
+  }
+  const parts = await evaluate(`Array.from(document.querySelectorAll('.agc-parts a'), a =>
+    [a.getAttribute('href'), a.textContent])`)
+  assert.equal(parts.length, 7)
+  for (const [href, title] of parts) {
+    await click(`.agc-parts a[href="${href}"]`)
+    await visible('.agc-back')
+    assert.equal(await evaluate("document.querySelector('.agc-panel h2').textContent"), title)
+    assert.equal(await evaluate("document.querySelectorAll('.agc-panel p').length"), 2)
+    await click('.agc-back')
+    await visible('.agc-parts')
+  }
+  await evaluate("location.hash = '/computer?chapter=6&view=hardware&part=rope'")
+  await visible('.agc-back')
+  await click('.agc-section a[href*="view=read"]')
+  await visible('.agc-player')
+  const atStep = n => visible(`.agc-progress button:nth-child(${n})[aria-current="step"]`)
+  const tab = async id => {
+    await click(`.agc-tabs a[href*="view=${id}"]`)
+    await visible(`.agc-tabs a[aria-current][href*="view=${id}"]`)
+  }
+  await click('.agc-transport .primary')
+  await until("document.querySelector('.agc-transport .primary').textContent === 'Pause'")
+  await click('.agc-transport .primary')
+  await until("document.querySelector('.agc-transport .primary').textContent === 'Play'")
+  await click('[aria-label="Next step"]')
+  await atStep(2)
+  await click('[aria-label="Previous step"]')
+  await atStep(1)
+  await click('.agc-progress button:last-child')
+  await until("document.querySelector('.agc-word')?.textContent.includes('57036')")
+  await tab('weave')
+  await until("document.querySelector('.agc-score').textContent.includes('12 / 15')")
+  for (const n of [6, 8, 14]) await click(`.agc-bits button:nth-child(${n})`)
+  await visible('.agc-score.success')
+  await click('.agc-panel a[href*="word=01202"]')
+  await atStep(1)
+  await click('.agc-progress button:last-child')
+  await until("document.querySelector('.agc-word').textContent.includes('01202')")
+  await evaluate("location.hash = '/computer?view=read&chapter=6&word=00000'")
+  await atStep(1)
+  await click('.agc-progress button:last-child')
+  await until("document.querySelector('.agc-word').textContent.includes('00000')")
+  await tab('weave')
+  await click('.agc-next')
+  await until("document.querySelector('.agc-target').textContent.includes('57036')")
+  await tab('erasable')
+  for (const n of [0, 1]) {
+    await click(`.agc-choice button:nth-child(${n+1})`)
+    await atStep(1)
+    for (const [step, value] of [[2,n], [4,0], [5,n]]) {
+      await click(`.agc-progress button:nth-child(${step})`)
+      await atStep(step)
+      assert.ok(await evaluate(`document.querySelector('.agc-status b').textContent.endsWith('${value}')`))
+    }
+    assert.ok(await evaluate(`document.querySelector('.agc-status').textContent.includes('Read ${n}')`))
+  }
+  await tab('flow')
+  for (const [i, line] of [84,84,84,85,86,87,88,89].entries()) {
+    if (i) await click('[aria-label="Next step"]')
+    await atStep(i+1)
+    await visible(`.agc-source[href="#/code/lamp-output?chapter=6&line=${line}"]`)
+  }
+  await visible('.agc-word output.lit')
+  await until("document.querySelector('.agc-word').textContent.includes('60400')")
+  await click('.agc-source')
+  await visible('.listing [data-line="89"][aria-pressed="true"]')
+  if (webglAvailable) {
+    await until('window.__labGL.isContextLost()')
+    await evaluate('delete window.__labGL')
+  }
+  await until(`document.querySelector('.library-tabs')?.textContent.includes('Files · 175')`)
+  console.log('Inside the Computer passed with ' + (webglAvailable ? 'WebGL' : 'fallback') + ', all seven parts, both memories, weaving and lamp output.')
 
   menu('toys')
   await visible('.flight-screen canvas')
@@ -170,7 +285,7 @@ async function smoke(win) {
   await visible('.hero')
   assert.equal(await evaluate('location.hash'), '#/journey/6')
   assert.deepEqual(errors, [])
-  console.log(`All six menu routes passed. ${assets.size} local resources, zero external requests or console errors.`)
+  console.log(`All seven menu routes passed. ${assets.size} local resources, zero external requests or console errors.`)
 }
 
 const timeout = setTimeout(() => {

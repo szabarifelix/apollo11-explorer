@@ -98,6 +98,10 @@ extract('final-entry', 'Comanche055/P61-P67', 'P67 · Final position',
   'Late in the return, Columbia could show its position and the remaining distance to the splashdown target.',
   [471, 485, 477, 'V16N67'])
 
+extract('lamp-output', 'Luminary099/T4RUPT_PROGRAM', 'Eagle’s warning lights',
+  'Eagle sends a group of lamp settings to the DSKY over output channel 10 (octal). Follow the path through lines 84–89 when an update is waiting.',
+  [70, 90, 89, 'WRITE'])
+
 mkdirSync('src/data/agc', { recursive: true })
 writeFileSync('src/data/agc/excerpts.json', JSON.stringify({ repo, commit, files }, null, 2) + '\n')
 

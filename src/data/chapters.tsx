@@ -22,12 +22,12 @@ export const chapters: Chapter[] = [
     short: 'Inside the AGC', icon: Cpu, title: 'Inside the AGC',
     story: <>
       <p>How do you fly to the Moon with less memory than a single photo on your phone? Meet the <Term id="AGC">Apollo Guidance Computer (AGC)</Term>, the brain of each Apollo 11 spacecraft.</p>
-      <p>At the Massachusetts Institute of Technology (MIT), Margaret Hamilton led the Instrumentation Laboratory’s software engineering division. To store the team’s instructions, workers threaded wires through or around tiny magnetic rings. They called it <Term id="rope">rope memory</Term>.</p>
-      <p>Each computer held about 74 <Term id="KB" /> of permanent code <span className="whitespace-nowrap">(<Term id="ROM" />)</span> and just 4 KB of working memory <span className="whitespace-nowrap">(<Term id="RAM" />)</span>. Every calculation had to earn its space.</p>
+      <p>At the Massachusetts Institute of Technology (MIT), Margaret Hamilton led the Instrumentation Laboratory’s software engineering division. To store the team’s instructions, Raytheon workers threaded sense wires through or around tiny magnetic rings. They called it <Term id="rope">rope memory</Term>.</p>
+      <p>Counting the extra bit that checked each word for errors, each computer held about 74 <Term id="KB" /> of fixed memory <span className="whitespace-nowrap">(<Term id="ROM" />)</span> and just 4 KB of working memory <span className="whitespace-nowrap">(<Term id="RAM" />)</span>.</p>
     </>,
     stats: [['Fixed memory', '74 KB'], ['Working memory', '4 KB'], ['Power', '70 W']],
     image: 'agc', caption: 'Apollo Guidance Computer · Block II',
-    detail: 'Illustration of the computer with its cover off. The upper tray held logic circuits and power supplies. The lower tray held the memory, including six rope modules.',
+    detail: 'Illustration of the computer with its cover off. Tray A held logic circuits and power supplies. Tray B held the memory, including six rope modules.',
     tryLink: 'computers?craft=cm', action: 'Test Columbia’s lights', code: 'self-check',
   },
   {

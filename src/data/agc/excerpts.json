@@ -1038,6 +1038,41 @@
           ]
         }
       ]
+    },
+    "lamp-output": {
+      "program": "Luminary099",
+      "file": "T4RUPT_PROGRAM.agc",
+      "title": "Eagle’s warning lights",
+      "note": "Eagle sends a group of lamp settings to the DSKY over output channel 10 (octal). Follow the path through lines 84–89 when an update is waiting.",
+      "sections": [
+        {
+          "first": 70,
+          "focus": 89,
+          "lines": [
+            "RELTAB11\tOCT\t60000",
+            "",
+            "# Page 156",
+            "\t\t# SWITCHED-BANK PORTION",
+            "",
+            "\t\tBANK\t12",
+            "\t\tSETLOC\tT4RUP",
+            "\t\tBANK",
+            "",
+            "\t\tCOUNT*\t$$/T4RPT",
+            "CDRVE\t\tCCS\tDSPTAB +11D",
+            "\t\tTC\tDSPOUT",
+            "\t\tTC\tDSPOUT",
+            "",
+            "\t\tXCH\tDSPTAB +11D",
+            "\t\tMASK\tLOW11",
+            "\t\tTS\tDSPTAB +11D",
+            "\t\tAD\tRELTAB11",
+            "\t\tEXTEND",
+            "\t\tWRITE\tOUT0",
+            "\t\tTC\tHANG20"
+          ]
+        }
+      ]
     }
   }
 }

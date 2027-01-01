@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, CodeXml, Maximize2, Play, RotateCcw } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Box, ChevronLeft, ChevronRight, CodeXml, Maximize2, Play, RotateCcw } from 'lucide-react'
 import { Modal } from '../components/Glossary'
 import { chapters, twoDigits, type Chapter } from '../data/chapters'
 
@@ -88,7 +88,8 @@ export default function Journey({ number }: { number: number }) {
         </dl>
       </aside>
       <div className="actions flex flex-wrap items-center gap-3">
-        <a className="btn primary" aria-label={`Try it: ${chapter.action}`} title={chapter.action} href={`#/${chapter.tryLink}${chapter.tryLink.includes('?') ? '&' : '?'}chapter=${number}`}><Play size={16} fill="currentColor" /> Try it</a>
+        {number === 1 && <a className="btn primary" href="#/computer?chapter=1"><Box size={18}/> Explore the computer in 3D</a>}
+        <a className={number === 1 ? 'btn' : 'btn primary'} aria-label={`Try it: ${chapter.action}`} title={chapter.action} href={`#/${chapter.tryLink}${chapter.tryLink.includes('?') ? '&' : '?'}chapter=${number}`}><Play size={16} fill="currentColor" /> Try it</a>
         <a className="btn" href={`#/code/${chapter.code}?chapter=${number}`}><CodeXml size={19} /> See the real code</a>
         <p className="basis-full text-sm text-muted">{chapter.action}.</p>
       </div>

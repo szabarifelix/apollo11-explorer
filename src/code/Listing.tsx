@@ -41,6 +41,7 @@ const instructions: Record<string,string> = {
   COM:'Flip the bits of the working number to reverse its sign.',
   RESUME:'Resume execution using the saved interruption state.',
   RAND:'Read a hardware channel and keep the bits also set in the working register.',
+  WRITE:'Send the working number out on a hardware channel.',
   WOR:'Combine the working bits with the channel bits and write the result back to the channel.',
   SET:'Turn on a flag, a value that records a yes or no answer.',
   SLOAD:'Read a single word into the interpreter’s working area.',

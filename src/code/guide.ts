@@ -29,13 +29,14 @@ export const explanations: Record<Id, string[]> = {
   touchdown: ['SURFFLAG is a yes-or-no value. Turning it on tells other routines to treat Eagle as sitting on the Moon.'],
   prepare: ['V06N61 selects a display of the planned splashdown latitude and longitude and which way the crew will face during entry.'],
   entry: ['V06N64 selects a readout of acceleration, speed and distance to splashdown. TS saves that choice for the display code.'],
+  'lamp-output': ['The display table holds the lamp settings. MASK keeps the low eleven bits. After saving them, AD adds the relay number and WRITE sends the word to the display and keyboard.'],
   'final-entry': ['V16N67 asks for a changing readout. The crew can follow the distance left to go, latitude and longitude.'],
 }
 
 export const categories = ['Guidance','Executive & Alarms','DSKY & Pinball','Ignition','Navigation','Memory & Systems']
 export function category(file:string) {
   if (/EXECUTIVE|ALARM|RESTART|WAITLIST|INTERRUPT|PHASE_TABLE/.test(file)) return categories[1]
-  if (/PINBALL|DISPLAY|KEYRUPT|VERBS/.test(file)) return categories[2]
+  if (/T4RUPT|PINBALL|DISPLAY|KEYRUPT|VERBS/.test(file)) return categories[2]
   if (/BURN_BABY|P40-P47|THROTTLE/.test(file)) return categories[3]
   if (/GUIDANCE|LANDING|^P\d|AUTOPILOT|MANEUVER|STEERING|REENTRY|DAP|ENTRY/.test(file)) return categories[0]
   if (/ORBIT|IMU|RADAR|ALIGN|GYRO|TRACK|KALMAN|STAR|GIMBAL|LAMBERT|GEOMETRY|LATITUDE|MEASUREMENT|EPHEMERIDES/.test(file)) return categories[4]

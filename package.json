@@ -1,7 +1,7 @@
 {
   "name": "apollo-11-guidance",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.2.0",
   "type": "module",
   "productName": "Apollo 11 Explorer",
   "description": "Explore Apollo 11 with the guidance computers, orbital replay and original flight software.",
@@ -13,6 +13,7 @@
     "preview": "vite preview",
     "ingest": "node scripts/ingest.mjs",
     "test:computers": "node --experimental-strip-types scripts/test-computers.mjs",
+    "test:computer": "node --experimental-strip-types scripts/test-computer.mjs",
     "test:orbits": "node --experimental-strip-types scripts/test-orbits.mjs",
     "test:toys": "node --experimental-strip-types scripts/test-toys.mjs",
     "start": "electron .",

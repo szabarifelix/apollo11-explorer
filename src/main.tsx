@@ -1,19 +1,20 @@
 import { Component, lazy, startTransition, StrictMode, Suspense, useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BookOpen, CodeXml, Cpu, Gamepad2, Info, Menu, Orbit, Route, X } from 'lucide-react'
+import { BookOpen, Box, CodeXml, Cpu, Gamepad2, Info, Menu, Orbit, Route, X } from 'lucide-react'
 import { Glossary } from './components/Glossary'
 import { chapters } from './data/chapters'
 import Journey from './views/Journey'
 import './styles.css'
 
 const Computers = lazy(() => import('./views/Computers'))
+const Computer = lazy(() => import('./views/Computer'))
 const Orbits = lazy(() => import('./views/Orbits'))
 const Toys = lazy(() => import('./views/Toys'))
 const CodeTour = lazy(() => import('./views/CodeTour'))
 const About = lazy(() => import('./views/About'))
 
 const pages = [
-  ['journey', 'Journey', Route], ['computers', 'Computers', Cpu], ['orbits', 'Moon & Orbits', Orbit],
+  ['journey', 'Journey', Route], ['computers', 'Computers', Cpu], ['computer', 'Inside the Computer', Box], ['orbits', 'Moon & Orbits', Orbit],
   ['toys', 'Toys', Gamepad2], ['code', 'Code Tour', CodeXml], ['about', 'About & Credits', Info],
 ] as const
 
@@ -53,7 +54,7 @@ function readRoute() {
   const craft = params.get('craft')?.toLowerCase()
   const scenario = params.get('scenario')?.toLowerCase() ?? ''
   const selected = section === 'orbits' ? phase : section === 'toys' ? params.get('toy')?.toLowerCase() : undefined
-  return { section, line: Number(params.get('line')), item: selected || item || '', craft, scenario, chapter: chapters[chapter - 1] ? chapter : 1 }
+  return { section, word: params.get('word'), part: params.get('part'), view: params.get('view'), line: Number(params.get('line')), item: selected || item || '', craft, scenario, chapter: chapters[chapter - 1] ? chapter : 1 }
 }
 
 function App() {
@@ -115,6 +116,7 @@ function App() {
         <ViewBoundary key={section}>
           {section === 'journey' && <Journey number={chapter} />}
           {section === 'computers' && <Computers key={[item, route.craft, route.scenario, chapter].join('/')} {...route} />}
+          {section === 'computer' && <Computer chapter={chapter} part={route.part} word={route.word} view={route.view} />}
           {section === 'orbits' && <Orbits key={item} item={item} chapter={chapter} />}
           {section === 'toys' && <Toys key={item} item={item} chapter={chapter} />}
           {section === 'code' && <CodeTour item={item} chapter={chapter} line={route.line} />}
