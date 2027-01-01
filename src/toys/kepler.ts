@@ -36,7 +36,8 @@ export function burn(o: Orbit, direction:Direction, amount:number, site:Site):Or
   const r = o.p/(1+o.e*Math.cos(angle))
   const scale = Math.sqrt(mu/o.p)
   let vr = scale*o.e*Math.sin(angle), vt = scale*(1+o.e*Math.cos(angle))
-  const dv = Math.min(amount,o.budget)/1000
+  const cost = Math.min(amount,o.budget)
+  const dv = cost/1000
   if (direction==='Radial in' || direction==='Radial out') vr += direction==='Radial in' ? -dv : dv
   else {
     const factor = 1 + (direction==='Prograde' ? dv : -dv)/Math.hypot(vr,vt)
@@ -47,5 +48,5 @@ export function burn(o: Orbit, direction:Direction, amount:number, site:Site):Or
   const h = r*vt
   const x = h*vt/mu-1, y = h*vr/mu
   const next = Math.atan2(y,x)
-  return { e:Math.hypot(x,y), p:h*h/mu, angle:next, omega:o.omega+angle-next, budget:o.budget-dv*1000 }
+  return { e:Math.hypot(x,y), p:h*h/mu, angle:next, omega:o.omega+angle-next, budget:o.budget-cost }
 }

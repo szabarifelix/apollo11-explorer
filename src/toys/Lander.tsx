@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, CheckCircle2, Circle, Pause, Play, RotateCcw } from 'lucide-react'
+import { Term } from '../components/Glossary'
 import { adjust, checks, fly, newFlight, type Flight } from './landing'
 import { landscape, paint } from './drawLanding'
 
@@ -111,7 +112,7 @@ export default function Lander() {
     <div>
       <div className="toy-stage">
         <dl className="toy-stats">
-          <div><dt>Altitude</dt><dd>{f.height.toFixed(1)} <small>m</small></dd></div>
+          <div><dt><Term id="altitude">Altitude</Term></dt><dd>{f.height.toFixed(1)} <small>m</small></dd></div>
           <div><dt>Vertical</dt><dd className={safe[1]?'':'caution'}>{f.vy.toFixed(1)} <small>m/s</small></dd></div>
           <div><dt>Horizontal</dt><dd className={safe[2]?'':'caution'}>{f.vx.toFixed(1)} <small>m/s</small></dd></div>
           <div><dt>Fuel</dt><dd className={f.fuel<20?'caution':''}>{Math.ceil(f.fuel)}<small> %</small></dd></div>
@@ -139,7 +140,7 @@ export default function Lander() {
         <p className="fine">{f.assist?`Auto throttle · ${f.power.toFixed(0)}% · ↑ slower / ↓ faster`:'↑ more / ↓ less · 45% holds speed when level'}</p>
       </div>
       <div>
-        <div className="toy-row mb-2"><strong>Pitch</strong><output>{Math.round(f.pitch)}°</output></div>
+        <div className="toy-row mb-2"><strong><Term id="pitch">Pitch</Term></strong><output>{Math.round(f.pitch)}°</output></div>
         <div className="toy-row">{steer('Left')}<button className="btn" disabled={done} onClick={()=>update(s=>{s.pitch=0})}>Level</button>{steer('Right')}</div>
       </div>
       <hr/>

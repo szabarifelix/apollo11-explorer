@@ -3,7 +3,8 @@
 .orbit-heading, .orbits footer { justify-content:space-between; gap:12px }
 .orbit-heading { padding:clamp(20px,3.8vh,38px) 0 23px }
 .orbit-heading h1 { font-size:clamp(30px,3vw,42px) }
-.orbit-heading a { font-size:14px; color:var(--steel) }
+.replay-note { margin-top:5px; color:var(--steel); font-size:13px }
+.orbit-heading a { flex-shrink:0; font-size:14px; color:var(--steel) }
 .orbit-heading a:hover, .orbits footer a:hover, .flight-data a:hover { color:var(--color-gold) }
 .flight-deck { background:#101720; border:1px solid var(--border); border-radius:14px; overflow:hidden }
 .flight-display { display:grid; grid-template-columns:minmax(0,1fr) clamp(322px,28vw,375px); min-height:clamp(450px,55vh,620px) }
@@ -93,6 +94,7 @@
 body:has(.orbits.expanded) { overflow:hidden }
 .orbits.expanded { position:fixed; z-index:25; inset:0; width:100%; background:#090e14; overflow:auto; padding:0 }
 .expanded .orbit-heading,.expanded footer { display:none }
+.expanded .flight-data::before { content:"Simulation · Estimated readings"; color:var(--steel); font-size:12px; margin-bottom:10px }
 .expanded .flight-deck { border:0; border-radius:0; display:flex; flex-direction:column; min-height:100dvh }
 .expanded .flight-display { flex:1 }
 @media(max-width:1150px) {
@@ -139,6 +141,8 @@ body:has(.orbits.expanded) { overflow:hidden }
 }
 @media(max-width:660px) {
   .orbit-heading h1 { font-size:26px }
+  .replay-note { font-size:11px }
+  .orbit-heading { align-items:start }
   .orbit-heading { padding:18px 0 }
   .orbit-heading .back { font-size:12px; gap:5px }
   .orbit-heading .back span span { display:none }

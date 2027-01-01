@@ -105,6 +105,9 @@ function Keypad({ disabled, pressed, input }: KeypadProps) {
         onLostPointerCapture={() => release(key)}
         onClick={event => {
           if (event.detail === 0) { press(key); release(key) }
+          // After a pointer click Enter should submit the DSKY entry, not
+          // click the focused digit again. Tab focus still activates buttons.
+          else entry.current = key !== 'E'
         }}>
         <span>{labels[key] ?? key}</span>
       </button>
@@ -129,7 +132,8 @@ export function Dsky({ panel, inspect, ...keys }: KeypadProps & { panel?: Panel;
         </div>
         <div className={off ? 'glass off' : 'glass'}>
           <div className="windows">
-            <Activity aria-label={inspect && 'COMP ACTY lamp'} onClick={inspect && (()=>inspect('COMP ACTY'))}
+            <Activity aria-label={inspect ? 'COMP ACTY lamp' : 'COMP ACTY ' + (panel?.lit.includes('COMP ACTY') ? 'on' : 'off')}
+              aria-pressed={inspect && panel?.lit.includes('COMP ACTY')} onClick={inspect && (()=>inspect('COMP ACTY'))}
               className={panel?.lit.includes('COMP ACTY') ? 'activity on' : 'activity'} title="Computer activity">COMP<br />ACTY</Activity>
             {(['prog', 'verb', 'noun'] as const).map(field => <div key={field}>
               <b>{field.toUpperCase()}</b>

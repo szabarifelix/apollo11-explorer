@@ -24,7 +24,7 @@ export function Landing({ state, dispatch, chapter }: Props) {
         <div><dt>Downward velocity</dt><dd>{p.down} ft/s</dd></div>
         <div><dt>Fuel left</dt><dd>{p.fuel}%</dd></div>
       </dl>
-      {index === 0 && <p>Eagle is racing sideways in orbit. The engine fires against that motion to slow it down. The top register shows total speed in tenths of a foot per second.</p>}
+      {index === 0 && <p>Eagle is racing sideways in orbit. The engine fires against that motion to slow it down. The top <Term id="register"/> shows total speed in tenths of a foot per second.</p>}
       {index === 1 && <p>Eagle tips upright. Armstrong looks through a marked window, the Landing Point Designator (LPD). The top row gives 90 seconds to shift the target and a 45° mark to sight along. Boulders lie ahead.</p>}
       {index === 2 && <p>Armstrong steers past the rocks by hand and chooses a descent rate. The computer adjusts the <Term id="throttle" /> to hold that rate. The top row now shows sideways speed in tenths of a foot per second.</p>}
       <p className="fine">Read R2 as vertical speed in tenths of a foot per second and R3 as altitude in feet. A minus sign means down.</p>
@@ -42,7 +42,7 @@ export function Alarms({ state, dispatch, chapter }: Props) {
   function trigger(index: number) { dispatch({ type: 'trigger', index }) }
   return <section className="lesson">
     <h2>Program alarms</h2>
-    <p>Stray signals from Eagle’s <Term id="radar">rendezvous radar</Term> stole computing time. Inject a simulated backlog to see the <Term id="Executive" /> run out of space.</p>
+    <p>Out-of-step signals in Eagle’s <Term id="radar">rendezvous radar</Term> connection stole computer time. Inject a simulated backlog to see the <Term id="Executive" /> run out of space.</p>
     <div className="alarm-actions">
       <button className="btn" onClick={() => trigger(0)}><TriangleAlert /> Trigger 1202</button>
       <button className="btn" onClick={() => trigger(2)}><TriangleAlert /> Trigger 1201</button>
@@ -58,7 +58,7 @@ export function Alarms({ state, dispatch, chapter }: Props) {
         </span>
         {load[type]}/{capacity[type]}
       </div>)}
-      {alarm && <p><strong>Executive overflow.</strong> {alarm === '1202' ? 'Every job slot is full. A new task has nowhere to go.' : 'A job slot is free, but every scratch area for complex math is taken.'} PROG lights up. V05 N09 shows 0{alarm} in the first register.</p>}
+      {alarm && <p><strong>Executive overflow.</strong> {alarm === '1202' ? 'Every job slot is full. A new task has nowhere to go.' : 'A job slot is free, but every scratch area for complex math is taken.'} PROG lights up. Verb 05, Noun 09 shows 0{alarm} in the first <Term id="register"/>. The code is in <Term id="octal"/>.</p>}
       {event < 0 && <p>Follow all five alarms in mission order, or trigger either one above. The times are historical. The workload and display are examples.</p>}
       {recovered && <p><strong>Guidance restored.</strong> A software restart clears the backlog. Protected tasks resume at saved points. Less urgent work can wait or run again later.</p>}
       <div className="flex flex-wrap gap-3">

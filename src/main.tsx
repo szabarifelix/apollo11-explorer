@@ -38,8 +38,8 @@ class ViewBoundary extends Component<{ children: ReactNode }, { failed: boolean 
   }
 }
 
-function destination(id: string, { section, chapter }: ReturnType<typeof readRoute>) {
-  if (id === 'journey') return section === 'journey' ? '#/journey' : `#/journey/${chapter}`
+function destination(id: string, { chapter }: ReturnType<typeof readRoute>) {
+  if (id === 'journey') return `#/journey/${chapter}`
   return `#/${id}?chapter=${chapter}`
 }
 
@@ -118,7 +118,7 @@ function App() {
           {section === 'orbits' && <Orbits key={item} item={item} chapter={chapter} />}
           {section === 'toys' && <Toys key={item} item={item} chapter={chapter} />}
           {section === 'code' && <CodeTour item={item} chapter={chapter} line={route.line} />}
-          {section === 'about' && <About />}
+          {section === 'about' && <About chapter={chapter} />}
         </ViewBoundary>
       </Suspense>
     </main>

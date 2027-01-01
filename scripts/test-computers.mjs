@@ -106,6 +106,10 @@ assert.deepEqual(events.map((_, index) => {
 for (const [index, prog] of ['63', '64', '66'].entries()) {
   lesson = descent(lesson, { type: 'phase', index })
   assert.equal(display(lesson).prog, prog)
+  assert.equal(display(lesson).noun, ['63', '64', '60'][index])
+  assert.deepEqual(display(lesson).registers, [
+    ['+55000', '+00000', '+50000'], ['+90 45', '-01200', '+07000'], ['+00500', '-00180', '+00550'],
+  ][index])
   assert.deepEqual(lesson, startLesson('p' + prog))
 }
 console.log('Guided alarms and landing passed')

@@ -58,6 +58,8 @@ export function Modal({ title, children, close }: { title: string; children: Rea
   useEffect(() => {
     const element = dialog.current!
     element.showModal()
+    // React's autoFocus runs while the native dialog is still closed.
+    element.querySelector<HTMLInputElement>('input[type="search"]')?.focus()
     return () => element.close()
   }, [])
   return <dialog ref={dialog} onCancel={close} aria-label={title} onClick={event => {
@@ -79,10 +81,10 @@ export function Glossary({ close }: { close: () => void }) {
     `${id} ${name} ${text}`.toLowerCase().includes(query.trim().toLowerCase()),
   ).sort(([, [first]], [, [second]]) => first.localeCompare(second))
   return <Modal title="Mission glossary" close={close}>
-    <label className="search"><Search size={19} /><input autoFocus aria-label="Search glossary" value={query} placeholder="Search terms and definitions" onChange={event => setQuery(event.target.value)} /></label>
+    <label className="search"><Search size={19} /><input type="search" aria-label="Search glossary" value={query} placeholder="Search terms and definitions" onChange={event => setQuery(event.target.value)} /></label>
     <dl className="glossary-list mt-4 divide-y divide-edge">
       {results.map(([id, [name, text]]) => <div key={id} className="py-4">
-        <dt className="font-semibold text-mint mb-1">{name}{/^[A-Z]+$/.test(id) && ` (${id})`}</dt>
+        <dt className="font-semibold text-mint mb-1">{name}{/^[A-Z][A-Z0-9]+$/.test(id) && ` (${id})`}</dt>
         <dd className="copy text-[15px]">{text}</dd>
       </div>)}
       {!results.length && <div className="py-5">No matching terms. Try “orbit” or “memory”.</div>}

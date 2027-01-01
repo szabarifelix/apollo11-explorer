@@ -12,8 +12,10 @@ jobs:
   macos:
     runs-on: macos-15-intel
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -24,19 +26,25 @@ jobs:
       - run: npm run test:toys
       - run: npm run test:orbits
 
-      - name: Package unsigned universal disk image
+      - name: Package universal disk image with an ad hoc signature
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
         run: npx electron-builder --mac dmg --universal --publish never
 
       - name: Verify both architectures, disk image and offline app
         run: |
-          contents="release/mac-universal/Apollo 11 Explorer.app/Contents"
-          lipo "$contents/MacOS/Apollo 11 Explorer" -verify_arch x86_64 arm64
           hdiutil verify release/*.dmg
-          APOLLO_ARCHIVE="$PWD/$contents/Resources/app.asar" npm run test:electron -- --use-angle=swiftshader --enable-unsafe-swiftshader
+          mount="$(mktemp -d)"
+          hdiutil attach -readonly -nobrowse -mountpoint "$mount" release/*.dmg
+          trap 'hdiutil detach "$mount"' EXIT
+          app="$mount/Apollo 11 Explorer.app"
+          executable="$app/Contents/MacOS/Apollo 11 Explorer"
+          lipo "$executable" -verify_arch x86_64 arm64
+          codesign --verify --deep --strict --all-architectures "$app"
+          ELECTRON_RUN_AS_NODE=1 "$executable" -p 'process.versions.electron'
+          APOLLO_ARCHIVE="$app/Contents/Resources/app.asar" npm run test:electron -- --use-angle=swiftshader --enable-unsafe-swiftshader
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Apollo-11-Explorer-universal
           path: release/*.dmg
@@ -54,6 +62,6 @@ jobs:
 
             1. Download the universal DMG, open it and drag Apollo 11 Explorer into Applications.
             2. Eject the disk image and launch the app from Applications.
-            3. This build is unsigned and hasn't been notarized by Apple. Only continue if you trust this download. Right-click Apollo 11 Explorer.app and choose **Open**. If macOS still blocks it, go to **System Settings → Privacy & Security → Open Anyway** after the first launch attempt, then confirm **Open**.
+            3. This app has a local (ad hoc) signature. Apple hasn't verified the developer or notarized the app. Only continue if you trust this download. If macOS blocks it, first try opening the app once, then go to **System Settings → Privacy & Security → Open Anyway** and confirm **Open**.
 
-            See [Apple's instructions for opening an unsigned app](https://support.apple.com/en-us/102445).
+            See [Apple’s guide to opening downloaded apps](https://support.apple.com/en-us/102445).

@@ -28,7 +28,7 @@ export default function Overload({chapter}:{chapter:number}) {
   return <div className="toy-grid overload">
     <div className="toy-panel queue">
       <div className="toy-row"><h2>Priority queue</h2><span className="toy-caption">Restarts · {q.count}</span></div>
-      <div className="toy-row toy-caption">Core sets · job slots <output>{jobs.length} / {capacity.jobs}</output></div>
+      <div className="toy-row toy-caption"><span><Term id="coreSet">Core sets</Term> · job slots</span><output>{jobs.length} / {capacity.jobs}</output></div>
       <ol className="slots">
         {Array.from({ length:capacity.jobs },(_,i)=>{
           const job=jobs[i], protectedJob=start.jobs.includes(job)
@@ -38,7 +38,7 @@ export default function Overload({chapter}:{chapter:number}) {
           </li>
         })}
       </ol>
-      <div className="toy-row toy-caption">VAC areas · math workspaces <output>{math.length} / {capacity.math}</output></div>
+      <div className="toy-row toy-caption"><span><Term id="VAC"/> areas · math workspaces</span><output>{math.length} / {capacity.math}</output></div>
       <div className="vac">{Array.from({length:capacity.math},(_,i)=>
         <div key={i} data-used={!!math[i]}>{i===0?'Guidance':math[i]?'Orbit':'Free'}</div>)}</div>
       <div className={'report '+(alarm?'alarm':'')} role="status">
@@ -49,14 +49,14 @@ export default function Overload({chapter}:{chapter:number}) {
     </div>
     <aside className="toy-panel">
       <div className="toy-row"><h2>Workload</h2><button className="btn square" onClick={()=>send({type:'reset'})}><RotateCcw size={15}/>Reset</button></div>
-      <button className="switch" role="switch" aria-checked={slew} onClick={()=>send({type:'radar'})}>Rendezvous radar · {slew?'SLEW':'LGC'}<i/></button>
-      <p className="fine">Switch from computer control (LGC) to manual pointing (SLEW) to recreate the overload. Switch back to stop new backlog.</p>
+      <button className="switch" role="switch" aria-checked={slew} onClick={()=>send({type:'radar'})}><span>Rendezvous radar · {slew?'SLEW':'LGC'}</span><i/></button>
+      <p className="fine">Switch from lunar guidance computer control (LGC) to manual pointing (SLEW) to simulate the overload. Switch back to stop new backlog.</p>
       <hr/>
       {adjust('display')}{adjust('compute')}{adjust('backlog')}
       <p className="fine"><strong>Try 1201.</strong> Add orbit math until a sixth job needs a VAC, a scratchpad for calculations. <strong>Try 1202.</strong> Add display jobs until a ninth job needs a core set.</p>
       <a className="inline-link" href={`#/computers?craft=lm&scenario=1202&chapter=${chapter}`}>Replay all five alarms →</a>
     </aside>
     <p className="fine"><strong>Why the landing continued.</strong> Hal Laning designed the <Term id="Executive"/>. MIT’s software team, led by Margaret Hamilton, built in restart protection. The computer cleared unfinished work and restarted selected tasks from saved points. Houston saw guidance recover and gave the crew the go-ahead.</p>
-    <p className="fine"><strong>Lab model.</strong> During descent the crew used SLEW as planned. Out-of-step electrical signals in SLEW or AUTO stole computer time. “Radar backlog” represents delayed work. The queue, priorities and timing are illustrative.</p>
+    <p className="fine"><strong>Lab model.</strong> Landing procedures called for SLEW or automatic tracking (AUTO). Out-of-step electrical signals stole computer time in either mode. “Radar backlog” represents delayed work. The queue, priorities and timing are illustrative.</p>
   </div>
 }

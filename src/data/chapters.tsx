@@ -22,7 +22,7 @@ export const chapters: Chapter[] = [
     short: 'Inside the AGC', icon: Cpu, title: 'Inside the AGC',
     story: <>
       <p>How do you fly to the Moon with less memory than a single photo on your phone? Meet the <Term id="AGC">Apollo Guidance Computer (AGC)</Term>, the brain of each Apollo 11 spacecraft.</p>
-      <p>At MIT’s Instrumentation Laboratory, Margaret Hamilton led the software engineering division. To store the team’s instructions, workers threaded wires through or around tiny magnetic rings. They called it <Term id="rope">rope memory</Term>.</p>
+      <p>At the Massachusetts Institute of Technology (MIT), Margaret Hamilton led the Instrumentation Laboratory’s software engineering division. To store the team’s instructions, workers threaded wires through or around tiny magnetic rings. They called it <Term id="rope">rope memory</Term>.</p>
       <p>Each computer held about 74 <Term id="KB" /> of permanent code <span className="whitespace-nowrap">(<Term id="ROM" />)</span> and just 4 KB of working memory <span className="whitespace-nowrap">(<Term id="RAM" />)</span>. Every calculation had to earn its space.</p>
     </>,
     stats: [['Fixed memory', '74 KB'], ['Working memory', '4 KB'], ['Power', '70 W']],
@@ -34,7 +34,7 @@ export const chapters: Chapter[] = [
     short: 'The DSKY', icon: Keyboard, title: 'Talking to the Computer',
     story: <>
       <p>No mouse, no touch screen, not even an alphabet. The astronauts used a <Term id="DSKY" />, short for display and keyboard. The number under PROG told them which <Term id="program">program</Term> was running.</p>
-      <p>To ask a question, they entered a <Term id="verb">verb</Term> (what to do) and a <Term id="noun">noun</Term> (what to do it to). VERB 06, NOUN 36, ENTR meant “show me the computer clock.”</p>
+      <p>To ask a question, they entered a <Term id="verb">verb</Term> (what to do) and a <Term id="noun">noun</Term> (what to do it to). VERB 06, NOUN 36, ENTR displayed the computer clock once. Verb 16 kept the reading up to date.</p>
       <p>The team nicknamed the software behind the panel <Term id="Pinball" />. Some actions didn’t need a noun at all. Verb 35 lit up the panel so the crew could spot a failed lamp.</p>
     </>,
     stats: [['Keypad', '19 keys'], ['Lamp test', 'Verb 35'], ['Clock', 'Noun 36']],
@@ -71,7 +71,7 @@ export const chapters: Chapter[] = [
     story: <>
       <p>On July 20, Armstrong and Aldrin undocked Eagle, the <Term id="LM">lunar module (LM)</Term>, from Columbia. Collins stayed in orbit. A short engine burn put Eagle on a path that dipped close to the surface.</p>
       <p>About 50,000 feet up, Eagle began <Term id="descent">powered descent</Term>. First it had to lose the sideways speed that kept it in orbit. Program P63 pointed the engine forward to brake.</p>
-      <p>The software that handled ignition had a memorable heading: <strong>BURN, BABY, BURN</strong>. The same instructions would help start a different engine for the trip back up.</p>
+      <p>The software that started the engine had a memorable heading, <strong>BURN, BABY, BURN</strong>. The same instructions would help start a different engine for the trip back up.</p>
     </>,
     stats: [['Descent start', '≈ 50,000 ft'], ['Braking', 'P63'], ['Crew in Eagle', '2']],
     image: 'as11-44-6581', caption: 'Eagle · Separated from Columbia',
@@ -81,13 +81,13 @@ export const chapters: Chapter[] = [
   {
     short: '1202 Alarm', icon: TriangleAlert, title: '1202! The Program Alarms',
     story: <>
-      <p>Five minutes into the descent, a warning light came on. The computer flashed 1202. Stray signals from the <Term id="radar">rendezvous radar</Term> were stealing computer time. Jobs piled up faster than they could finish.</p>
-      <p>The <Term id="Executive" /> put urgent jobs first. But even a good job manager needs desk space. Code 1202 meant no free slots for jobs; 1201 meant no spare workspace for certain calculations.</p>
+      <p>About five minutes into the descent, the PROG warning light came on. The crew read alarm code 1202. Out-of-step electrical signals in the <Term id="radar">rendezvous radar</Term> connection were stealing computer time. Jobs piled up faster than they could finish.</p>
+      <p>The <Term id="Executive" /> put urgent jobs first. But even a good job manager needs desk space. Code 1202 meant no free slots for jobs. Code 1201 meant no spare workspace for certain calculations.</p>
       <p>Each time, the computer restarted protected tasks like steering and left less important work behind. Controllers in Houston saw that guidance was still working and told the crew to keep going.</p>
     </>,
     stats: [['1202 alarms', '4'], ['1201 alarms', '1'], ['Decision', 'Continue']],
     image: 'alarm', caption: 'Program alarm · Executive overload',
-    detail: 'Illustrative alarm readout, not live telemetry. The leading zero fills the five-digit display. These alarms meant the computer was overloaded, not that the engine had stopped.',
+    detail: 'The PROG lamp warned of a problem. Verb 05, Noun 09 displayed the stored alarm codes. Here the first row shows 1202 with a leading zero to fill the five-digit display. This is an illustration.',
     tryLink: 'computers?craft=lm&scenario=1202', action: 'Replay the program alarms', code: 'executive',
   },
   {
@@ -99,7 +99,7 @@ export const chapters: Chapter[] = [
     </>,
     stats: [['Approach', 'P64'], ['Final descent', 'P66'], ['Descent time', '12m 35s']],
     image: 'as11-40-5927', caption: 'Eagle · Tranquility Base',
-    detail: 'Eagle after landing. The wide stance of the legs helped the spacecraft balance on uneven ground. The bottom stage would stay behind on the Moon.',
+    detail: 'Armstrong photographed Aldrin getting ready to unload a seismometer, an instrument that detects ground vibrations. The lower stage of Eagle would stay behind on the Moon.',
     tryLink: 'computers?craft=lm&scenario=landing', action: 'Step through the landing programs', code: 'guidance',
   },
   {

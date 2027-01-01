@@ -3,7 +3,7 @@ import { newFlight, fly, adjust } from '../src/toys/landing.ts'
 import { initialOrbit, coast, geometry, burn, radius } from '../src/toys/kepler.ts'
 import { executive, start } from '../src/toys/executive.ts'
 import { phases } from '../src/orbits/mission.ts'
-import { ids, pathFor, explanations, guideText } from '../src/code/guide.ts'
+import { ids, pathFor, explanations, guideText, parts } from '../src/code/guide.ts'
 import archive from '../src/data/agc/excerpts.json' with {type:'json'}
 import listings from '../src/data/agc/listings.json' with {type:'json'}
 
@@ -34,6 +34,7 @@ const pdi=burn(o,'Retrograde',19,'Apoapsis')
 near(geometry(pdi).apo,initial.apo)
 assert.ok(Math.abs(geometry(pdi).peri-radius-15)<2)
 assert.equal(pdi.budget,981)
+for(let amount=1;amount<=1000;amount++) assert.equal(burn(o,'Prograde',amount,'Here').budget,1000-amount)
 const circle=geometry(burn(o,'Retrograde',45,'Periapsis'))
 assert.ok(circle.apo-circle.peri<5)
 assert.equal(geometry(burn(o,'Prograde',632,'Here')).escape,true)
@@ -50,7 +51,10 @@ for(const [job,limit,code] of [['display',6,'1202'],['compute',4,'1201']]) {
   assert.equal(q.alarm,undefined)
   const next=executive(q,{type:'add',job})
   assert.equal(next.alarm,code)
-  assert.deepEqual(executive(next,{type:'restart'}).jobs,start.jobs)
+  const resumed=executive(next,{type:'restart'})
+  assert.deepEqual(resumed.jobs,start.jobs)
+  assert.match(resumed.recovered,/Restart complete/)
+  assert.equal(executive(resumed,{type:'add',job}).recovered,undefined)
   assert.equal(executive(q,{type:'remove',job}).jobs.length,q.jobs.length-1)
 }
 let radar=executive(start,{type:'radar'})
@@ -58,6 +62,15 @@ for(let i=0;i<7;i++) radar=executive(radar,{type:'pulse'})
 assert.equal(radar.alarm,'1202')
 assert.equal(executive(radar,{type:'restart'}).slew,true)
 assert.equal(Object.keys(listings).length,175)
+for (const file of Object.values(listings)) {
+  for (const line of file.split('\n')) {
+    const {label,space,op,rest,comment}=parts(line)
+    assert.equal(label+space+op+rest+comment,line)
+  }
+}
+assert.equal(parts(' -1\t\tTS\tWAITADR').op,'TS')
+assert.equal(parts('\t\t\tSURFFLAG').op,'')
+assert.equal(parts('$EXECUTIVE.agc\t# pp.').label,'')
 for(const phase of phases) if(phase.code) assert.ok(ids.includes(phase.code))
 for(const id of ids) {
   const lines=listings[pathFor(id)].split('\n')

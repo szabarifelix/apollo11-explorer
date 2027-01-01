@@ -14,7 +14,7 @@ export const start:Queue = { jobs:['guidance','attitude'], slew:false, count:0 }
 export type Action = { type:'add'|'remove'; job:Background } | { type:'restart'|'reset'|'radar'|'pulse' }
 export function executive(q:Queue, action:Action):Queue {
   if (action.type==='reset') return start
-  if (action.type==='radar') return { ...q, slew:!q.slew }
+  if (action.type==='radar') return { ...q, slew:!q.slew, recovered:undefined }
   if (q.alarm) {
     if(action.type!=='restart') return q
     return { ...start, slew:q.slew, count:q.count+1,
@@ -34,6 +34,6 @@ export function executive(q:Queue, action:Action):Queue {
     jobs.push(job)
     jobs.sort((a,b)=>work[a].priority-work[b].priority)
   }
-  return {...q,jobs}
+  return {...q,jobs,recovered:undefined}
 }
 export { capacity }

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { flight, eagleState, columbiaAngle, tau } from '../src/orbits/flight.ts'
 import { phases, milestones, phaseAt, T, startTime, scrubPosition, scrubTime, clock } from '../src/orbits/mission.ts'
+import { phases as lessons, events } from '../src/computers/descent.ts'
 
 assert.equal(clock(T.splashdown),'195:18:35')
 assert.equal(startTime('descent'),T.pdi)
@@ -27,6 +28,9 @@ assert.equal(flight(T.parking).altitude,191)
 assert.ok(flight(T.coast).velocity>flight(T.tli).velocity)
 assert.ok(flight(T.lunar).velocity<flight(T.loi).velocity)
 assert.deepEqual([T.pdi, T.p64, T.p66].map(t=>phaseAt(t).program),['P63','P64','P66'])
+assert.deepEqual(lessons.map(p=>p.time),[T.pdi,T.p64,T.p66].map(clock))
+assert.equal(clock(T.alarm),events[0].time)
+assert.ok(phases.filter(p=>p.program==='P00').every(p=>p.task==='Idle'))
 for(let t=T.doi;t<T.ascent;t++) {
   assert.ok(eagleState(t+1).altitude<=eagleState(t).altitude)
 }

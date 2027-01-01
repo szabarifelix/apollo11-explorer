@@ -39,15 +39,34 @@ async function smoke(win) {
   }
 
   await visible('.hero')
+  for (const [index, id] of ['journey', 'computers', 'orbits', 'toys', 'code', 'about'].entries()) {
+    assert.equal(Menu.getApplicationMenu().getMenuItemById(id).accelerator, 'CmdOrCtrl+' + (index + 1))
+  }
   assert.ok(await evaluate("isSecureContext && !window.require && !window.process && !!window.apollo"))
+  assert(![...assets].some(path => /yaagc\/|listings-|three-(core|renderer)-|regolith-|blue-marble-/.test(path)))
   await click('a[href="#/journey/6"]')
   await visible('#chapters li:nth-child(6) [aria-current]')
   await click('.glossary-btn')
   await visible('dialog[open]')
+  await until('document.activeElement.matches(\'input[aria-label="Search glossary"]\')')
   menu('computers')
   await visible('[aria-label="NOUN 36"]')
   assert.equal(await evaluate('location.hash'), '#/computers?chapter=6')
   assert.equal(await evaluate('!!document.querySelector("dialog[open]")'), false)
+  // Pointer entry followed by the physical Enter key must submit the verb.
+  await evaluate("document.querySelector('.keypad').scrollIntoView({block:'center'})")
+  for (const key of 'V35') {
+    const point = await evaluate(`(() => {
+      const rect = document.querySelector('[data-key="${key}"]').getBoundingClientRect()
+      return { x: Math.round(rect.left + rect.width / 2), y: Math.round(rect.top + rect.height / 2) }
+    })()`)
+    for (const type of ['mouseDown', 'mouseUp']) {
+      win.webContents.sendInputEvent({ type, ...point, button: 'left', clickCount: 1 })
+    }
+  }
+  await visible('[aria-label="VERB 35"]')
+  for (const type of ['keyDown', 'keyUp']) win.webContents.sendInputEvent({ type, keyCode: 'Enter' })
+  await visible('[aria-label="PROG 88"]')
   await click('.craft a[href*="craft=lm"]')
   await visible('.craft a[href*="craft=lm"][aria-current]')
   await visible('[aria-label="NOUN 36"]')
@@ -85,12 +104,19 @@ async function smoke(win) {
   await evaluate("document.querySelector('input[type=search]').focus()")
   await win.webContents.insertText('VAC5USE')
   await visible('.reset-search')
-  await click('.library-tabs button:last-child')
-  await until("document.querySelector('.library-list')?.textContent.includes('matching lines')")
+  await visible('.library-tabs button:last-child[aria-pressed="true"]')
+  await until("document.querySelector('.library-list')?.textContent.includes('matching line')")
+  await until("document.querySelector('.listing mark')?.textContent === 'VAC5USE'")
+  const firstFile = await evaluate("document.querySelector('.file-title').textContent")
+  await click('[aria-label="Next match"]')
+  await until(`document.querySelector('.file-title').textContent !== ${JSON.stringify(firstFile)}`)
+  await click('[aria-label="Previous match"]')
+  await until(`document.querySelector('.file-title').textContent === ${JSON.stringify(firstFile)}`)
   console.log('Four toys, all 175 files and full-text search passed.')
 
   menu('about')
   await visible('.credits')
+  assert.ok(await evaluate(`[...document.querySelectorAll('main a[href^="#/"]')].every(a => a.hash.includes('chapter=6'))`))
   assert.ok(await evaluate(`Promise.all(Array.from(document.querySelectorAll('a[download]'), async a => {
     const response = await fetch(a.href)
     return response.ok && (await response.blob()).size > 0

@@ -21,7 +21,14 @@ function ChapterNav({ number }: { number: number }) {
   useEffect(() => {
     const list = track.current!
     const active = list.children[number - 1] as HTMLElement
-    list.scrollLeft = active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2
+    const center = () => {
+      list.scrollLeft = active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2
+    }
+    center()
+    const observer = new ResizeObserver(center)
+    observer.observe(list)
+    observer.observe(active)
+    return () => observer.disconnect()
   }, [number])
   return <nav id="chapters" aria-label="Journey chapters">
     <div className="wrap flex items-center">
@@ -42,7 +49,7 @@ function ChapterNav({ number }: { number: number }) {
 function Visual({ image, caption }: Chapter) {
   if (image === 'clock' || image === 'alarm') return <div className="readout">
     {image === 'clock' ? <div className="flex gap-10"><span>VERB<b>06</b></span><span>NOUN<b>36</b></span></div>
-      : <><span className="text-gold">PROG</span><b>01202</b></>}
+      : <><span className="text-gold">PROG lamp</span><b>01202</b><span>R1 · Alarm code</span></>}
   </div>
   return <img src={`./images/${image}.webp`} className={image === 'agc' ? 'drawing' : 'photo'} alt={caption} />
 }
@@ -83,6 +90,7 @@ export default function Journey({ number }: { number: number }) {
       <div className="actions flex flex-wrap items-center gap-3">
         <a className="btn primary" aria-label={`Try it: ${chapter.action}`} title={chapter.action} href={`#/${chapter.tryLink}${chapter.tryLink.includes('?') ? '&' : '?'}chapter=${number}`}><Play size={16} fill="currentColor" /> Try it</a>
         <a className="btn" href={`#/code/${chapter.code}?chapter=${number}`}><CodeXml size={19} /> See the real code</a>
+        <p className="basis-full text-sm text-muted">{chapter.action}.</p>
       </div>
     </article>
     <nav className="wrap pager" aria-label="Continue the journey">

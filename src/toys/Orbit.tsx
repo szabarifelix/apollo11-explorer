@@ -111,7 +111,7 @@ export default function OrbitSandbox() {
           <div><dt>Eccentricity</dt><dd>{orbit.e.toFixed(4)}</dd></div><div><dt>Period</dt><dd>{escape?'—':(period/60).toFixed(1)+' min'}</dd></div>
         </dl>
       </div>
-      <p className="fine toy-note">The gold arrow follows your orbit. The dashed line shows your last path. Apoapsis is the highest point, periapsis the lowest. Eccentricity measures how stretched the orbit is. A circle scores zero. The period is the time for one lap.</p>
+      <p className="fine toy-note">Only the Moon’s gravity acts here. Each burn changes speed or direction instantly. The gold arrow follows your orbit and the dashed line shows your last path. Apoapsis is the highest point, periapsis the lowest. Eccentricity measures how stretched the orbit is. A circle has zero eccentricity. The period is the time for one lap.</p>
     </div>
     <aside className="toy-panel">
       <div className="toy-row"><span><Term id="delta">Delta-v</Term> budget</span><output>{orbit.budget} m/s</output></div>

@@ -34,9 +34,9 @@ function orbit(t: number) {
 const departure = earthOrbit(parkingAngle(T.coast))
 const arrival = earthOrbit(.22,122)
 const out = new THREE.CubicBezierCurve3(departure,
-  departure.clone().add(new THREE.Vector3(-1,7,-4)), new THREE.Vector3(-6,7,-4), orbit(T.loi))
+  departure.clone().add(new THREE.Vector3(-1,7,-4)), new THREE.Vector3(7,5,-3), orbit(T.loi))
 const back = new THREE.CubicBezierCurve3(orbit(T.return),
-  new THREE.Vector3(5,-7,1), arrival.clone().add(new THREE.Vector3(7,-7,4)), arrival)
+  new THREE.Vector3(-5,-7,4), arrival.clone().add(new THREE.Vector3(7,-7,4)), arrival)
 
 function columbia(f: ReturnType<typeof flight>) {
   if (f.transfer) return f.inbound ? back.getPointAt(1-f.x) : out.getPointAt(f.x)
@@ -112,7 +112,7 @@ export function createScene(host: HTMLDivElement, initial: number, onFree: () =>
     const angle = columbiaAngle(Math.max(T.loi,Math.min(T.return,time)))
     const offset = wide ? new THREE.Vector3(-.92,.76,.45)
       : follow ? polar(siteAngle+angle+.59*Math.sin(angle)-.65,1).addScaledVector(planeNormal,.57)
-      : new THREE.Vector3(Math.max(0,1.55-aspect)*.285,.35,1)
+      : polar(siteAngle-.25-Math.max(0,1.55-aspect)*.22,1).addScaledVector(planeNormal,.35)
     const distance = wide ? Math.max(21,37/aspect) : (follow ? 5.3 : 4.65)*Math.max(1,1.28/aspect)
     controls.target.copy(wide ? mid : origin)
     controls.minDistance = wide ? 3 : 1.12

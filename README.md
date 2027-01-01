@@ -6,7 +6,7 @@ Follow Apollo 11 from launch to splashdown, operate the guidance computers on Co
 
 1. Open **Releases** on this repository’s GitHub page and download the latest `Apollo-11-Explorer-<version>-universal.dmg`. The same download works on Apple silicon and Intel Macs.
 2. Open the disk image, drag **Apollo 11 Explorer** into **Applications**, then eject the image.
-3. Launch the app from Applications. This build is unsigned and has no Apple notarization. Only proceed if you trust the download. If prompted, right-click **Apollo 11 Explorer.app** and choose **Open**. If macOS still blocks it, try opening it once, then go to **System Settings → Privacy & Security → Open Anyway** and confirm **Open**. See [Apple’s guidance](https://support.apple.com/en-us/102445).
+3. Launch the app from Applications. The Mac build uses a local (ad hoc) signature. Apple hasn’t verified the developer or notarized the app. If macOS blocks it, review the warning and only proceed if you trust the download. See [Apple’s guide to opening downloaded apps](https://support.apple.com/en-us/102445).
 
 Use **⌘1** through **⌘6** to switch between Journey, Computers, Moon & Orbits, Toys, Code Tour and About & Credits.
 
@@ -26,7 +26,7 @@ On macOS, `npm run dist:mac` builds the universal DMG in `release/`. The **Build
 
 ## What runs on the computer?
 
-**Computers → Live** emulates the Apollo Guidance Computer processor with yaAGC in WebAssembly. Key presses reach reconstructed builds of the original Comanche055 and Luminary099 programs, which drive the display and lamps. The emulator has no spacecraft sensors attached.
+**Computers → Cheat sheet** opens the live Apollo Guidance Computer emulator, yaAGC in WebAssembly. Key presses reach reconstructed builds of the original Comanche055 and Luminary099 programs, which drive the display and lamps. The emulator has no spacecraft sensors attached.
 
 The guided alarm and landing lessons, flight replay and toys use simplified simulations. Their controls and physics run independently of the flight software.
 

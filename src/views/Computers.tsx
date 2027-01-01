@@ -39,7 +39,7 @@ function Shortcuts({ close }: { close: () => void }) {
         ['R', 'Reset warning lights after an error. Restart below the panel starts a new session.'],
       ].map(([key, text]) => <div key={key}><dt>{key}</dt><dd>{text}</dd></div>)}
     </dl>
-    <p className="mt-4 text-muted">PROG shows the program number. The three rows below VERB and NOUN are registers R1, R2 and R3. Their units depend on the noun.</p>
+    <p className="mt-4 text-muted">PROG shows the program number. The three rows below VERB and NOUN are number displays called registers R1, R2 and R3. Their units depend on the noun.</p>
   </Modal>
 }
 
@@ -105,7 +105,7 @@ export default function Computers({ item, chapter, craft, scenario }: StationPro
   function link(isLM: boolean, lesson = 'live') {
     return `#/computers?craft=${isLM ? 'lm' : 'cm'}&chapter=${chapter}` + (lesson === 'live' ? '' : '&scenario=' + lesson)
   }
-  const status = guided ? 'Guided simulation' : failed ? 'Offline' : !panel ? 'Starting…' : paused ? 'Paused' : 'Live · yaAGC WASM'
+  const status = guided ? 'Guided simulation' : failed ? 'Load failed' : !panel ? 'Starting…' : paused ? 'Emulation paused' : 'Live emulation'
   return <section className="wrap computers">
     <div className="lab-heading">
       <div>
@@ -139,12 +139,12 @@ export default function Computers({ item, chapter, craft, scenario }: StationPro
           </div>
         </div>
         <div className="console-note" role="status">
-          {guided ? <><strong>{overflow(lesson.load) ? 'Simulated alarm injection.' : 'Guided display.'}</strong> The lesson supplies the readings and lights. The keypad and yaAGC are off.</>
-            : failed ? 'Couldn’t load the local computer. Check the WASM and rope files, then select Retry.'
+          {guided ? <><strong>{overflow(lesson.load) ? 'Simulated overload.' : 'Guided display.'}</strong> The lesson uses real mission times and example readings. The keypad is locked and no flight software is running.</>
+            : failed ? 'The flight computer couldn’t start. Select Retry to reload its local files.'
             : panel?.testing ? 'Lamp test in progress. Flashing is normal. ALT and VEL are used only on Eagle.'
             : panel?.error ? 'OPR ERR means the computer rejected an entry. Press RSET, then enter a new command.'
             : panel?.keyRel ? 'KEY REL means a waiting program wants the display. Press KEY REL to return it.'
-            : <><strong>Real flight software.</strong> yaAGC runs {ship}’s 1969 code from a reconstructed <Term id="ropeImage">rope image</Term>. Spacecraft switches use defaults. No sensors or radar are connected.</>}
+            : <><strong>Real flight software.</strong> The yaAGC <Term id="emulator"/> runs {ship}’s 1969 code from a reconstructed <Term id="ropeImage">rope image</Term>. Spacecraft switches use defaults. No sensors or radar are connected.</>}
         </div>
       </div>
       <div className="manual">
@@ -155,7 +155,7 @@ export default function Computers({ item, chapter, craft, scenario }: StationPro
         {mode === 'live' ? <CheatSheet computer={computer} chapter={chapter} lm={lm} enable={() => play('enable')} />
           : mode === 'landing' ? <Landing state={lesson} dispatch={act} chapter={chapter} />
           : <Alarms state={lesson} dispatch={act} chapter={chapter} />}
-        {!guided && <p className="session-info">Startup sends RSET, selects idle program 00 and starts the clock display (V16 N36). Switching craft or activities starts a fresh session. Both historical lessons use Eagle.</p>}
+        {!guided && <p className="session-info">Startup sends RSET, selects idle program 00 and starts the clock display (V16 N36). Switching craft or activities starts a fresh session. Both historical lessons simulate Eagle. Key clicks and alert sounds are effects created for this app.</p>}
       </div>
     </div>
     {showKeys && <Shortcuts close={() => setShowKeys(false)} />}

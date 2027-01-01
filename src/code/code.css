@@ -47,6 +47,7 @@
 .listing pre button { display:block; text-align:left; width:100%; white-space:pre; padding-right:20px; font:inherit; user-select:text }
 .listing button[aria-pressed=true] { background:#ffb94e18; box-shadow:inset 3px 0 var(--color-gold) }
 .listing button.match { background:#4d8ac340 }
+.listing mark { color:#fff5ce; background:#715217; border-radius:2px }
 .listing pre button:hover:enabled { background:#d3dfff18 }
 .listing pre button:focus-visible { outline-offset:-2px }
 .line-number { display:inline-block; text-align:right; width:56px; padding-right:16px; color:#8998aa; user-select:none }

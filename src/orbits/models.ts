@@ -4,8 +4,12 @@ import oceans from './blue-marble.png'
 
 export const earthCenter = new THREE.Vector3(-7.8,-2.16,-16)
 export const earthSize = 1.65
-export const siteAngle = .25
 export const tilt = .19
+// Project the Earth direction onto the Moon's equatorial plane. Longitude
+// increases eastward, opposite the direction of the illustrated lunar orbit.
+const earthLocal = earthCenter.clone().applyAxisAngle(new THREE.Vector3(0,0,1),-tilt)
+const primeMeridian = Math.atan2(-earthLocal.x, earthLocal.z)
+export const siteAngle = primeMeridian - 23.47*Math.PI/180
 export const sun = new THREE.Vector3(-.92,.68,.52).normalize()
 const vertexShader = `
   varying vec2 coord;
@@ -55,7 +59,7 @@ export function planets(scene: THREE.Scene, redraw: () => void) {
   `)
   moon.ball.rotation.order = 'ZXY'
   moon.ball.rotation.z = tilt
-  moon.ball.rotation.y = -Math.PI/2-siteAngle-23.47*Math.PI/180
+  moon.ball.rotation.y = -Math.PI/2-primeMeridian
   const earth = planet(earthSize,oceans,`
     void main() {
       vec3 n = normalize(normalW);

@@ -20,7 +20,9 @@ export default function Toys({ item, chapter }: Destination) {
       <nav aria-label="Choose a toy">{toys.map(({ id, label, Icon }) =>
         <a key={id} href={`#/toys?toy=${id}&chapter=${chapter}`} aria-current={active.id === id ? 'page' : undefined}><Icon size={17}/>{label}</a>)}</nav>
     </div>
-    <div className="toy-title"><h1>{active.title}</h1>
+    <div className="toy-title">
+      <div><div className="toy-caption mb-1 text-gold">Practice simulation · No flight software running</div>
+        <h1>{active.title}</h1></div>
       <a href={`#/code/${active.code}?chapter=${chapter}`}><CodeXml size={18}/>See the real code</a>
     </div>
     <Suspense fallback={<p role="status">Loading simulation…</p>}><active.View chapter={chapter}/></Suspense>

@@ -43,6 +43,17 @@ export function category(file:string) {
 }
 export const guideCategory = (id:Id) => id==='core-sets' ? categories[1] : id==='monitor' ? categories[0] : category(archive.files[id].file)
 export const normalize = (s:string) => s.toLowerCase().replace(/\s+/g,' ').trim()
+// Keep every character of the transcription, including the tabs. In these
+// listings a relative location may be indented, and interpreter arguments
+// can occupy the operand column on their own line.
+export function parts(source:string) {
+  const pos=source.indexOf('#')
+  const comment=pos<0?'':source.slice(pos)
+  const code=pos<0?source:source.slice(0,pos)
+  if (/^\$/.test(code) || /^\t{3}/.test(code)) return {label:'',space:'',op:'',rest:code,comment}
+  const [,label,space,op,rest]=code.match(/^(\s+[+-]\d+(?=\s+\S)|\S*)(\s*)(\S*)(.*)$/)!
+  return {label,space,op,rest,comment}
+}
 export const pathFor = (id:Id) => archive.files[id].program+'/'+archive.files[id].file
 export const guideText = Object.fromEntries(ids.map(id=>{
   const r = archive.files[id]

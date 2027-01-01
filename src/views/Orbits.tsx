@@ -35,7 +35,7 @@ function Telemetry({ time, seek }: { time: number; seek: (t: number) => void }) 
           <>{altitude.toLocaleString('en-US',{maximumFractionDigits: altitude<100 ? 2 : 0})} <small>km</small></>}</dd>
       </div>
       <div>
-        <dt>Velocity</dt>
+        <dt>Speed</dt>
         <dd>{velocity>0 && velocity<.1 ? <>{(velocity*1000).toFixed(1)} <small>m/s</small></> :
           <>{velocity.toFixed(2)} <small>km/s</small></>}</dd>
       </div>
@@ -147,7 +147,7 @@ export default function Orbits({ item, chapter }: Destination) {
   }
   return <section className={`wrap orbits ${expanded?'expanded':''}`}>
     <header className="orbit-heading">
-      <h1>Moon &amp; Orbits</h1>
+      <div><h1>Moon &amp; Orbits</h1><p className="replay-note">Simulation · Estimated readings and example programs</p></div>
       <a className="back" href={`#/journey/${chapter}`}><ArrowLeft size={16}/> <span>Chapter {twoDigits(chapter)}<span> · {chapters[chapter-1].short}</span></span></a>
     </header>
     <div className="flight-deck">
@@ -213,8 +213,8 @@ export default function Orbits({ item, chapter }: Destination) {
         </div>
       </section>
     </div>
-    <footer><span>Simulated flight · Spacecraft and orbits enlarged · Milestones spaced evenly</span>
-      <a href="#/about">Sources &amp; credits <ArrowUpRight size={14}/></a>
+    <footer><span>Spacecraft and orbits enlarged · Milestones spaced evenly · Times from launch</span>
+      <a href={`#/about?chapter=${chapter}`}>Sources &amp; credits <ArrowUpRight size={14}/></a>
     </footer>
   </section>
 }

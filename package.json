@@ -52,7 +52,9 @@
     "mac": {
       "category": "public.app-category.education",
       "icon": "build/icon.png",
-      "identity": null,
+      "identity": "-",
+      "timestamp": "none",
+      "notarize": false,
       "target": [
         {
           "target": "dmg",

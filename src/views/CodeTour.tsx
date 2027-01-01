@@ -10,7 +10,7 @@ import { Listing } from '../code/Listing'
 import '../code/code.css'
 
 type File = {path:string; lines:string[]; text:string[]}
-type Selection = {path:string; line:number}
+type Selection = {path:string; line:number; first?:number}
 async function loadFiles(signal:AbortSignal) {
   const response=await fetch(url,{signal})
   if (!response.ok) throw Error()
@@ -56,18 +56,22 @@ export default function CodeTour({item,chapter,line:requestedLine}:Destination &
     if(!hits.length && !normalize(path).includes(query)) return []
     return [{file,hits}]
   }),[files,query,craft,group])
-  const fileView=onlyFiles || !guides.length || !!full
+  const fileView=(onlyFiles && results.length>0) || !guides.length || !!full
   const result=results.find(r=>r.file.path===full?.path) ?? results[0]
   const file=result?.file, hits=result?.hits ?? []
   const line=full?.path===file?.path && full ? full.line : hits[0] ?? 1
-  const first=Math.max(1,line-6)
+  const first=full?.first ?? Math.max(1,line-6)
   const id=guides.includes(requested) ? requested : guides[0]
   const routine=archive.files[id]
-  function clearSelection() { browse(undefined); setOnlyFiles(false) }
-  function clear() { clearSelection(); write(''); filter(''); select('') }
-  function open(path:string,line:number) {
+  function clear() { browse(undefined); setOnlyFiles(false); write(''); filter(''); select('') }
+  function open(path:string,line:number,first?:number) {
     if(!results.some(r=>r.file.path===path)) clear()
-    browse({path,line})
+    setOnlyFiles(true)
+    browse({path,line,first})
+  }
+  function page(delta:number) {
+    const start=Math.max(1,first+delta*size)
+    open(file.path,start,start)
   }
   useEffect(()=>{
     const current=active.current
@@ -76,6 +80,7 @@ export default function CodeTour({item,chapter,line:requestedLine}:Destination &
   function reveal(n:number) {
     const row=document.querySelector(`.listing [data-line="${n}"]`)
     const comment=row?.querySelector('.historic')
+    if(row instanceof HTMLButtonElement) row.click()
     ;(comment ?? row)?.scrollIntoView({block:'center',inline:comment?'center':'nearest'})
   }
   useEffect(()=>{
@@ -85,9 +90,18 @@ export default function CodeTour({item,chapter,line:requestedLine}:Destination &
     }
   },[requested,requestedLine,id,fileView])
   const index=hits.indexOf(line)
+  const fileIndex=results.indexOf(result)
+  const total=results.reduce((count,r)=>count+r.hits.length,0)
+  const preceding=results.slice(0,fileIndex).reduce((count,r)=>count+r.hits.length,0)
   function jump(delta:number) {
-    const next=delta>0 ? hits.find(n=>n>line) ?? hits[0] : hits.filter(n=>n<line).at(-1) ?? hits.at(-1)!
-    open(file.path,next)
+    const next=delta>0 ? hits.find(n=>n>line) : hits.filter(n=>n<line).at(-1)
+    if(next) return open(file.path,next)
+    // Continue through the filtered files, skipping filename-only matches.
+    for(let step=1;step<=results.length;step++) {
+      const r=results[(fileIndex+delta*step+results.length)%results.length]
+      const target=r.hits.at(delta>0?0:-1)
+      if(target) return open(r.file.path,target)
+    }
   }
   return <section className="wrap tour">
     <a className="back" href={`#/journey/${chapter}`}><ArrowLeft size={16}/>Chapter {twoDigits(chapter)} · {chapters[chapter-1].short}</a>
@@ -104,11 +118,11 @@ export default function CodeTour({item,chapter,line:requestedLine}:Destination &
     </div>
     <div className="tour-filters">
       <label className="search"><Search size={18}/><input aria-label="Search source and annotations" type="search" value={search}
-        placeholder="Search files, routines, code and notes" onChange={e=>{clearSelection();write(e.target.value)}}/></label>
-      <select aria-label="Spacecraft" value={craft} onChange={e=>{clearSelection();filter(e.target.value)}}>
+        placeholder="Search files, routines, code and notes" onChange={e=>{browse(undefined);write(e.target.value)}}/></label>
+      <select aria-label="Spacecraft" value={craft} onChange={e=>{browse(undefined);filter(e.target.value)}}>
         <option value="">Both spacecraft</option><option value="Comanche055">Columbia · Comanche055</option><option value="Luminary099">Eagle · Luminary099</option>
       </select>
-      <select aria-label="Category" value={group} onChange={e=>{clearSelection();select(e.target.value)}}>
+      <select aria-label="Category" value={group} onChange={e=>{browse(undefined);select(e.target.value)}}>
         <option value="">All categories</option>{categories.map(c=><option key={c}>{c}</option>)}
       </select>
     </div>
@@ -121,7 +135,7 @@ export default function CodeTour({item,chapter,line:requestedLine}:Destination &
         <div className="library-list">
           {fileView ? results.map(({file:f,hits:h})=>
             <button key={f.path} ref={f===file?active:null} aria-current={f===file?'true':undefined} onClick={()=>open(f.path,h[0]??1)}>
-              <small>{ship(f.path)} · {h.length?h.length+' matching lines':f.lines.length+' lines'}</small>
+              <small>{ship(f.path)} · {h.length===1?'1 matching line':h.length?h.length+' matching lines':f.lines.length+' lines'}</small>
               <span className="filename">{f.path.split('/')[1]}</span>
             </button>) :
             guides.map(key=><button key={key} ref={key===id?active:null} aria-current={key===id?'true':undefined}
@@ -137,22 +151,25 @@ export default function CodeTour({item,chapter,line:requestedLine}:Destination &
         <h2>{routine.title}</h2><p>{routine.note}</p>
         <Legend/>
         {routine.sections.map((s,i)=><Listing key={s.first} section={s} annotation={explanations[id][i]} path={pathFor(id)} query={query}
-          open={files.length?line=>open(pathFor(id),line):undefined}/>)}
+          open={files.length?line=>{
+            open(pathFor(id),line)
+            requestAnimationFrame(()=>document.querySelector('.file-controls')?.scrollIntoView({block:'start'}))
+          }:undefined}/>)}
       </article> : file ? <article>
         <div className="eyebrow">{ship(file.path)} / {file.path.split('/')[0]}</div>
         <h2 className="file-title">{file.path.split('/')[1]}</h2>
         <div className="file-controls">
-          <button disabled={first===1} onClick={()=>open(file.path,Math.max(1,line-size))}><ChevronLeft/>Earlier</button>
+          <button disabled={first===1} onClick={()=>page(-1)}><ChevronLeft/>Earlier</button>
           <span>{first}–{Math.min(first+size-1,file.lines.length)} of {file.lines.length}</span>
-          <button disabled={first+size>file.lines.length} onClick={()=>open(file.path,first+size+6)}>Later<ChevronRight/></button>
-          {!!hits.length && <div>
-            <button aria-label="Previous match" onClick={()=>jump(-1)}><ChevronLeft/></button>
-            {index<0?hits.length+' matches':`${index+1} / ${hits.length} matches`}
-            <button aria-label="Next match" onClick={()=>jump(1)}><ChevronRight/></button>
+          <button disabled={first+size>file.lines.length} onClick={()=>page(1)}>Later<ChevronRight/></button>
+          {!!total && <div>
+            <button aria-label="Previous match" disabled={total===1 && index===0} onClick={()=>jump(-1)}><ChevronLeft/></button>
+            {index>=0 && `${preceding+index+1} / `}{total} {total===1?'match':'matches'}
+            <button aria-label="Next match" disabled={total===1 && index===0} onClick={()=>jump(1)}><ChevronRight/></button>
           </div>}
         </div>
         <Legend/>
-        <Listing key={file.path+line} section={{first,focus:Math.min(line,file.lines.length),lines:file.lines.slice(first-1,first-1+size)}} path={file.path} query={query}/>
+        <Listing key={file.path+':'+first+':'+line} section={{first,focus:line,lines:file.lines.slice(first-1,first-1+size)}} path={file.path} query={query}/>
       </article> : <article role="status"><h2>{files.length?'No matches':failed?'Files unavailable':'Loading source files…'}</h2>
         <p>Try a shorter search or clear the spacecraft and category filters.</p></article>}
     </div>
