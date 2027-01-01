@@ -26,7 +26,8 @@ function readRoute() {
   const chapter = Number(section === 'journey' ? item : params.get('chapter'))
   const craft = params.get('craft')?.toLowerCase()
   const scenario = params.get('scenario')?.toLowerCase() ?? ''
-  return { section, item: section === 'orbits' ? phase || item || '' : item, craft, scenario, chapter: chapters[chapter - 1] ? chapter : 1 }
+  const selected = section === 'orbits' ? phase : section === 'toys' ? params.get('toy')?.toLowerCase() : undefined
+  return { section, line: Number(params.get('line')), item: selected || item || '', craft, scenario, chapter: chapters[chapter - 1] ? chapter : 1 }
 }
 
 function App() {
@@ -79,7 +80,7 @@ function App() {
         {section === 'computers' && <Computers key={[item, route.craft, route.scenario, chapter].join('/')} {...route} />}
         {section === 'orbits' && <Orbits key={item} item={item} chapter={chapter} />}
         {section === 'toys' && <Toys key={item} item={item} chapter={chapter} />}
-        {section === 'code' && <CodeTour item={item} chapter={chapter} />}
+        {section === 'code' && <CodeTour item={item} chapter={chapter} line={route.line} />}
         {section === 'about' && <About />}
       </Suspense>
     </main>

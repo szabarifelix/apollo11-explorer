@@ -94,7 +94,7 @@
 .instruments { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw; height: 57.8cqw; margin-bottom: 5.3cqw }
 .lamps, .glass { min-width: 0; border: 1.55cqw solid #34393a; border-radius: 1.65cqw; box-shadow: 0 0 0 .35cqw #22282a,0 .46cqw .32cqw .38cqw #e6e9e780,0 -.47cqw .33cqw .28cqw #4a5050 }
 .lamps { display: grid; grid-template-columns: repeat(2,1fr); grid-template-rows: repeat(7,1fr); gap: .64cqw; background: #242829 }
-.lamps span { padding-inline: 1cqw; display: grid; place-items: center; text-align: center; color: #242929; background: linear-gradient(145deg,#bfc3ba,#929990); font: 720 2.8cqw/1 Inter,sans-serif; letter-spacing: .025em; box-shadow: inset 0 .45cqw .85cqw #12181980, inset .2cqw .2cqw .3cqw #20262980; border-radius: .4cqw }
+.lamps > * { padding-inline: 1cqw; display: grid; place-items: center; text-align: center; color: #242929; background: linear-gradient(145deg,#bfc3ba,#929990); font: 720 2.8cqw/1 Inter,sans-serif; letter-spacing: .025em; box-shadow: inset 0 .45cqw .85cqw #12181980, inset .2cqw .2cqw .3cqw #20262980; border-radius: .4cqw }
 .lamps span:empty { background: #7e8581 }
 .lamps .on { background: #fafce9; box-shadow: 0 0 2.3cqw #fdffef88,inset 0 0 1.6cqw #c9c798 }
 .lamps .on:nth-child(even) { background: #ffcb57; box-shadow: 0 0 2.4cqw #ffb82baa, inset 0 0 1.5cqw #ff8400 }

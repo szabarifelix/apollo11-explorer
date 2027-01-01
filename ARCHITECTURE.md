@@ -4,18 +4,18 @@
 
 Use Node 22.12+ (tested with 24) and npm. `npm ci` installs the locked dependencies. Run `npm run dev` for local work, or `npm run build` followed by `npm run preview` to check the static output. The build runs strict TypeScript checking before Vite. Upload **all** of `dist/` to a static HTTP(S) host, including `yaagc/` and `notices/`. No server-side routes, account, API key, runtime CDN or database are needed. Opening `index.html` directly via `file:` is not supported: browsers restrict modules, workers and local fetches.
 
-`src/main.tsx` keeps the navigation, glossary and Journey in the entry bundle. Each other view has its own React lazy import. Vite’s relative base and hash routes work under a subdirectory without rewrites. A link such as `#/code/executive?chapter=6` selects an excerpt and retains its return chapter; `#/journey/6` opens that chapter directly. `src/data/chapters.tsx` owns the story, facts, visual, action and source ID. Its type-only archive import checks links without shipping listing text on initial load. Only the current chapter image is mounted. Fonts and imagery are local.
+`src/main.tsx` keeps the navigation, glossary and Journey in the entry bundle. Each other view has its own React lazy import. Vite’s relative base and hash routes work under a subdirectory without rewrites. A link such as `#/code/executive?chapter=6&line=147` selects the 1201 excerpt, reveals its focus line and retains its return chapter; `#/journey/6` opens that chapter directly. `src/data/chapters.tsx` owns the story, facts, visual, action and source ID. Its type-only archive import checks links without shipping listing text on initial load. Only the current chapter image is mounted. Fonts and imagery are local.
 
 ## Two distinct kinds of source
 
-**For reading:** `src/data/agc/excerpts.json` contains 395 lines in 16 excerpts from [chrislgarry/Apollo-11](https://github.com/chrislgarry/Apollo-11/tree/d2474c779319edc653d745d397222b99431ca57f), identified there as public domain. These are digital transcriptions of printed listings, including editorial material, not scans. Code Tour preserves the filenames, spelling, tabs, comments and one-based line numbers. Each excerpt links to its exact range at the pinned revision. Titles and notes are teaching material, not historical quotations.
+**For reading:** `src/data/agc/excerpts.json` contains 599 lines across 27 guided entries from [chrislgarry/Apollo-11](https://github.com/chrislgarry/Apollo-11/tree/d2474c779319edc653d745d397222b99431ca57f), identified there as public domain. These are digital transcriptions of printed listings, including editorial material, not scans. Code Tour preserves the filenames, spelling, tabs, comments and one-based line numbers. Each excerpt links to its exact range at the pinned revision. Titles and notes are teaching material, not historical quotations.
 
 To reproduce the checked-in JSON, run from the project root:
 
 ```sh
 git clone https://github.com/chrislgarry/Apollo-11.git ../apollo-listings
 npm run ingest -- ../apollo-listings
-git diff -- src/data/agc/excerpts.json
+git diff -- src/data/agc/ public/notices/apollo-11.txt
 ```
 
 `scripts/ingest.mjs` reads the pinned Git objects, not a mutable working tree. Each window specifies first line, last line, focus line and an expected fragment. Missing files, invalid ranges or unexpected focus text stop ingestion. To change revisions, review the windows and notes against the new listings, update the About permalink, regenerate, and compare the diff. This is not a build step.
@@ -40,7 +40,7 @@ The input queue orders press and release events in computer time. Regular keys g
 
 `src/computers/useComputer.ts` owns the worker lifetime. A change of craft, lesson or route terminates the worker and discards its output. Failure shows a retry. The two display modes share the renderer in `Dsky.tsx`. Live mode uses flight software output with default switch inputs, no connected radar, sensors or vehicle physics. Guided mode runs no emulator. The lesson reducer in `descent.ts` uses [NASA event times](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11i_Timeline.htm) and illustrative readings, including example job and math workspace occupancy. The alarm lesson models an injected backlog and restart. It does not generate radar interrupts. Landing display scales come from Luminary099’s ASSEMBLY_AND_OPERATION_INFORMATION and PINBALL_NOUN_TABLES listings.
 
-Use `#/computers?craft=cm` or `#/computers?craft=lm`. The old `/columbia` and `/eagle` hash paths still work. Scenarios `alarms`, `1202`, `1201`, `landing`, `p63`, `p64` and `p66` select Eagle’s lessons. Add `&chapter=6` to preserve the Journey return link. The mission replay and Toys quizzes remain independent. Keep source search data inside Code Tour.
+Use `#/computers?craft=cm` or `#/computers?craft=lm`. The old `/columbia` and `/eagle` hash paths still work. Scenarios `alarms`, `1202`, `1201`, `landing`, `p63`, `p64` and `p66` select Eagle’s lessons. Add `&chapter=6` to preserve the Journey return link. The mission replay and Toys remain independent. Keep source search data inside Code Tour.
 
 ## Pass 3 orbital replay
 
@@ -53,6 +53,27 @@ The replay uses ground elapsed time (GET) in seconds from launch. Each pair of a
 Only the lazy Orbits view loads the Three.js core and renderer chunks, OrbitControls and local planet maps. Run `node scripts/orbit-maps.mjs` to reproduce both checked-in PNGs with Node alone. The lunar texture packs slope components in red and green and reflectance in blue. The Earth map combines hand-drawn continent outlines with procedural clouds, ice and terrain. Rendering is demand-driven while paused. The scene owns its canvas, resize observer, controls and GPU resources. WebGL 2 failure leaves the timeline and telemetry usable.
 
 Run `npm run test:orbits` for timeline inversion, state ranges, descent, ascent and docking checks. In Chrome, verify a fresh Journey load has no Three.js or map requests. Test the Journey links, all presets, drag and pinch or scroll, playback through splashdown, mobile milestone scrolling, leaving the view and a disabled WebGL context.
+
+## Pass 4 toys and listing browser
+
+The Toys shell loads only the selected activity. Use `#/toys?toy=lander`, `orbit`, `dsky-explorer` or `overload` and append `&chapter=7` to preserve a return chapter. The old landing and alarms paths also work. Changing activities unmounts the previous animation, listeners and timers.
+
+* Land the Eagle renders a cached, procedural lunar landscape and a moving vehicle on Canvas. The model uses metres, seconds, 1.62 m/s² gravity, constant mass, a maximum acceleration of 3.6 m/s² and substeps of at most 1/120 s. Arrow keys and the slider adjust thrust or the P66 target rate. Left and right change pitch. Losing focus pauses the flight. Fuel, boundaries, scoring and touchdown tolerances are game parameters.
+* Fire the Engine uses planar lunar gravity in km and seconds. Each impulse changes radial and tangential velocity at the chosen point. The eccentricity vector and angular momentum determine the new path. Coast solves Kepler’s equation with bounded bisection. The plot follows the current distance on very wide orbits. A surface intersection or escape ends the experiment until undo or reset. Escape only establishes an unbound lunar trajectory. The model has no Earth gravity. The Moon disc is another output of `scripts/orbit-maps.mjs`.
+* The DSKY explorer adds optional lamp buttons to the shared panel. It previews local entry and Verb 35 without starting a worker. Open the live keyboard for flight software behavior.
+* The overload lab shares the guided lesson’s capacities and alarm rules. Math requests check the five VAC areas before the eight core sets. For the allocation see Luminary099 ERASABLE_ASSIGNMENTS lines 374–383. The SLEW experiment represents time lost to counter updates as a growing backlog. Its job mix and timing are illustrative. See [Don Eyles on the radar interface](https://www.klabs.org/history/apollo_11_alarms/eyles_2004/eyles_2004.htm) and [NASA’s annotated transcript at 102:35:38](https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.landing.html).
+
+The ingestion script also exports all 175 .agc files (130,186 lines) from both pinned directories into `src/data/agc/listings.json` and copies their public domain notice. Code Tour requests that asset locally on mount. The guided excerpts render independently while the full text loads. Search collapses whitespace and ignores case. Full files are paged in 40-line windows, with next and previous matches and pinned upstream links. `src/code/guide.ts` holds one explanation per focus line. `Listing.tsx` highlights only matching comment text from the source.
+
+Run `npm run test:toys` for both landing modes, fuel exhaustion, orbit challenges, radar and restart logic, replay source IDs, excerpt fidelity and annotation coverage.
+
+For a Chrome smoke test, open a fresh production build and check these interactions.
+
+* Start with assist on. Coast until about 26 m, pitch left 9° until horizontal speed falls to 0.8 m/s, then level. Expect a safe touchdown. Replay without assist and cut power to see a crash.
+* From a fresh orbit, try 45 m/s retrograde at periapsis for a circle, 19 m/s retrograde at apoapsis for a low pass, or 640 m/s prograde at periapsis for escape. Reset between trials and check undo after a radial burn.
+* Select all 13 lamps and 19 keys, then try V35E. Only the live keyboard link should start yaAGC.
+* Add five orbit math jobs for 1201. After recovery, switch to SLEW for 1202. Check both protected jobs return.
+* In Code Tour, search for `VAC5USE`, restrict to Eagle and Executive & Alarms, then try the full file and next match. Check both highlighted comment links after the hash changes. Verify the About downloads and local notices from the same origin.
 
 ## Verification and offline packaging
 

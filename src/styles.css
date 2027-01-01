@@ -209,3 +209,5 @@ dialog::backdrop { background: #020509ce; backdrop-filter: blur(6px) }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important }
 }
+.credits > p,.credits > ul { max-width:80ch }
+.credits a.btn { text-decoration:none; color:var(--color-gold) }

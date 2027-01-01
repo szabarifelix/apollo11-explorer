@@ -470,9 +470,20 @@
           ]
         },
         {
-          "first": 249,
+          "first": 238,
           "focus": 255,
           "lines": [
+            "",
+            "P63SPOT3\tCA\tBIT6\t\t# IS THE LR ANTENNA IN POSITION 1 YET",
+            "\t\tEXTEND",
+            "\t\tRAND\tCHAN33",
+            "\t\tEXTEND",
+            "\t\tBZF\tP63SPOT4\t# BRANCH IF ANTENNA ALREADY IN POSITION 1",
+            "",
+            "\t\tCAF\tCODE500\t\t# ASTRONAUT:\tPLEASE CRANK THE",
+            "\t\tTC\tBANKCALL\t#\t\tSILLY THING AROUND",
+            "\t\tCADR\tGOPERF1",
+            "\t\tTCF\tGOTOPOOH\t# TERMINATE",
             "\t\tTCF\tP63SPOT3\t# PROCEED\tSEE IF HE'S LYING",
             "",
             "P63SPOT4\tTC\tBANKCALL\t# ENTER\t\tINITIALIZE LANDING RADAR",
@@ -677,6 +688,353 @@
             "\t\tTCF\tWAIT2",
             "",
             "WATLST0-\tTC\tPOODOO"
+          ]
+        }
+      ]
+    },
+    "cm-idle": {
+      "program": "Comanche055",
+      "file": "FRESH_START_AND_RESTART.agc",
+      "title": "P00 · Columbia at idle",
+      "note": "Between maneuvers Columbia could leave its main flight program and return to idle. The computer still kept time and handled work in the background.",
+      "sections": [
+        {
+          "first": 951,
+          "focus": 953,
+          "lines": [
+            "\t\tCOUNT\t04/P00",
+            "",
+            "POOH\t\tTC\tRELDSP\t\t\t# RELEASE DISPLAY SYSTEM",
+            "",
+            "\t\tCAF\tPRIO5\t\t\t# SET VARIABLE RESTART REGISTER FOR P00.",
+            "\t\tTS\tPHSPRDT2",
+            "",
+            "\t\tINHINT",
+            "",
+            "\t\tCS\tNODOBIT\t\t\t# TURN OFF NODOFLAG",
+            "\t\tMASK\tFLAGWRD2",
+            "\t\tTS\tFLAGWRD2",
+            "",
+            "\t\tCA\tFIVE\t\t\t# SET 2.5 RESTART FOR STATEINT1",
+            "\t\tTS\tL",
+            "\t\tCOM",
+            "\t\tDXCH\t-PHASE2"
+          ]
+        }
+      ]
+    },
+    "lm-idle": {
+      "program": "Luminary099",
+      "file": "FRESH_START_AND_RESTART.agc",
+      "title": "P00 · Eagle at idle",
+      "note": "Eagle also had an idle mode. Its housekeeping included switching off tracking and choosing which information to transmit to Earth.",
+      "sections": [
+        {
+          "first": 852,
+          "focus": 872,
+          "lines": [
+            "\t\tCAF\tPRIO5\t\t\t# SET VARIABLE RESTART PRIORITY FOR",
+            "\t\tTS\tPHSPRDT2\t\t# P00 INTEGRATION.",
+            "",
+            "\t\tTC\tCLRADMOD\t\t# CLRADMOD DOES AN INHINT.",
+            "",
+            "\t\tCS\tNODOBIT\t\t\t# TURN OFF NODOFLAG.",
+            "\t\tMASK\tFLAGWRD2",
+            "\t\tTS\tFLAGWRD2",
+            "",
+            "\t\tCA\tFIVE\t\t\t# SET RESTART FOR STATEINT1",
+            "\t\tTS\tL",
+            "\t\tCOM",
+            "\t\tDXCH\t-PHASE2",
+            "",
+            "\t\tCS\tOCT700\t\t\t# TURN OFF P20, P25, IMU IN USE FLAG",
+            "\t\tMASK\tFLAGWRD0",
+            "\t\tTS\tFLAGWRD0\t\t#\t\t\t REMDFLG",
+            "",
+            "\t\tCAF\tDNLADP00",
+            "",
+            "SEUDOP00\tTS\tDNLSTCOD\t\t# SET UP APPROPRIATE DOWNLIST CODE",
+            "\t\tTS\tAGSWORD\t\t\t#   (CURRENT LIST WILL BE COMPLETED BEFORE",
+            "\t\t\t\t\t\t#     NEW ONE IS STARTED)"
+          ]
+        }
+      ]
+    },
+    "core-sets": {
+      "program": "Luminary099",
+      "file": "ERASABLE_ASSIGNMENTS.agc",
+      "title": "Eight places for jobs",
+      "note": "Each active job needs a little memory for its numbers, its priority and where it left off. This is the memory plan for those slots.",
+      "sections": [
+        {
+          "first": 373,
+          "focus": 383,
+          "lines": [
+            "# Page 99",
+            "# DYNAMICALLY ALLOCATED CORE SETS FOR JOBS\t(84D)",
+            "",
+            "MPAC\t\tERASE\t+6\t\t# MULTI-PURPOSE ACCUMULATOR.",
+            "MODE\t\tERASE\t\t\t# +1 FOR TP, +0 FOR DP, OR -1 FOR VECTOR.",
+            "LOC\t\tERASE\t\t\t# LOCATION ASSOCIATED WITH JOB.",
+            "BANKSET\t\tERASE\t\t\t# USUALLY CONTAINS BBANK SETTING.",
+            "PUSHLOC\t\tERASE\t\t\t# WORD OF PACKED INTERPRETIVE PARAMETERS.",
+            "PRIORITY\tERASE\t\t\t# PRIORITY OF PRESENT JOB AND WORK AREA.",
+            "",
+            "\t\tERASE\t+83D\t\t# EIGHT SETS OF 12 REGISTERS EACH",
+            ""
+          ]
+        }
+      ]
+    },
+    "monitor": {
+      "program": "Comanche055",
+      "file": "P40-P47.agc",
+      "title": "P47 · Watching a burn",
+      "note": "During the push toward the Moon, the Saturn stage supplied the thrust. Columbia could use P47 to measure the change in speed.",
+      "sections": [
+        {
+          "first": 383,
+          "focus": 390,
+          "lines": [
+            "P47CSM\t\tTC\tBANKCALL\t# IMU STATUS CHECK",
+            "\t\tCADR\tR02BOTH",
+            "\t\tTC\tINTPRET",
+            "\t\tCALRB",
+            "\t\t\tMIDTOAV2",
+            "\t\tCA\tMPAC +1\t\t# DELTA TIME TO RPEREAD (LESS THAN 100",
+            "\t\tTS\tP40TMP\t\t#\tCS, WITH A TPAGREE, INT.INIT.)",
+            "\t\tTC\tWAITLIST",
+            "\t\tEBANK=\tTIG",
+            "\t\t2CADR\tTIGON\t\t# TIGON IS REQUIRED TO MATHCHTAT AND AVEG",
+            "",
+            "\t\tTC\tPHASCHNG",
+            "\t\tOCT \t40574\t\t# A, 4.57 = TIGON (P40TMP CS)",
+            "\t\tTCF\tENDOFJOB"
+          ]
+        }
+      ]
+    },
+    "target": {
+      "program": "Comanche055",
+      "file": "P30-P37.agc",
+      "title": "P30 · Planning a maneuver",
+      "note": "Before firing the engine the crew needed a time and a velocity change. P30 helped prepare those values for a later burn.",
+      "sections": [
+        {
+          "first": 119,
+          "focus": 121,
+          "lines": [
+            "\t\tCOUNT\t35/P30",
+            "",
+            "P30\t\tTC\tP30/P31",
+            "\t\tTC\tCNTNUP30",
+            "\t\tTC\tDOWNFLAG\t# RESET UPDATFLG",
+            "\t\tADRES\tUPDATFLG\t# BIT 7  FLAG 1",
+            "\t\tTC\tINTPRET",
+            "\t\tCALL",
+            "\t\t\tS30.1",
+            "\t\tEXIT",
+            "\t\tTC\tPARAM30",
+            "\t\tTC\tUPFLAG",
+            "# Page 637",
+            "\t\tADRES\tXDELVFLG\t# SET XDELVFLG BIT 8 FLAG 2",
+            "\t\tTCF\tGOTOPOOH"
+          ]
+        }
+      ]
+    },
+    "lm-engine": {
+      "program": "Luminary099",
+      "file": "P40-P47.agc",
+      "title": "P40 · Lowering Eagle’s orbit",
+      "note": "Eagle had its own P40. For the descent orbit insertion burn it prepared the descent engine and checked the navigation equipment.",
+      "sections": [
+        {
+          "first": 110,
+          "focus": 113,
+          "lines": [
+            "P40LM\t\tTC\tPHASCHNG",
+            "\t\tOCT\t04024",
+            "",
+            "\t\tCAF\tP40ADRES\t# INITIALIZATION FOR BURNBABY",
+            "\t\tTS\tWHICH",
+            "",
+            "\t\tCA\tFLGWRD10",
+            "\t\tMASK\tAPSFLBIT",
+            "\t\tCCS\tA",
+            "\t\tTCF\tP40ALM",
+            "\t\tTC\tBANKCALL\t# GO DO IMU STATUS CHECK ROUTINE.",
+            "\t\tCADR\tR02BOTH",
+            "",
+            "\t\tCS\tDAPBOOLS\t# INITIALIZE DVMON",
+            "\t\tMASK\tCSMDOCKD",
+            "\t\tCCS\tA",
+            "\t\tCAF\tTHRESH1",
+            "\t\tAD\tTHRESH3",
+            "\t\tTS\tDVTHRUSH"
+          ]
+        }
+      ]
+    },
+    "tracking": {
+      "program": "Luminary099",
+      "file": "P20-P25.agc",
+      "title": "P20 · Tracking Columbia",
+      "note": "Eagle could use radar to follow Columbia. The tracking program first had to decide whether Eagle was on the surface or in flight.",
+      "sections": [
+        {
+          "first": 98,
+          "focus": 103,
+          "lines": [
+            "PROG22\t\t=\tPROG20",
+            "PROG20\t\tTC\t2PHSCHNG",
+            "\t\tOCT\t4",
+            "\t\tOCT\t05022",
+            "\t\tOCT\t26000\t\t# PRIORITY 26",
+            "\t\tTC\tLUNSFCHK\t# CHECK IF ON LUNAR SURFACE",
+            "# Page 493",
+            "\t\tTC\tORBCHGO\t\t# YES",
+            "\t\tTC\tPROG20A -2\t# NO -- CONTINUE WITH P20",
+            "ORBCHGO\t\tTC\tUPFLAG\t\t# SET VEHUPFLG -- CSM STATE",
+            "\t\tADRES\tVEHUPFLG\t# VECTOR TO BE UPDATED",
+            "\t\tCAF\tONE\t\t# SET R2 FOR OPTION CSM WILL NOT",
+            "\t\tTS\tOPTION2\t\t# CHANGE PRESENT ORBIT",
+            "\t\tCAF\tOCT00012",
+            "\t\tTC\tBANKCALL\t# DISPLAY ASSUMED CSM ORBIT OPTION",
+            "\t\tCADR\tGOPERF4",
+            "\t\tTC\tGOTOPOOH\t# TERMINATE",
+            "\t\tTC\tORBCHG1\t\t# PROCEED VALUE OF ASSUMED OPTION OK",
+            "\t\tTC\t-5\t\t# R2 LOADED THRU DSKY"
+          ]
+        }
+      ]
+    },
+    "touchdown": {
+      "program": "Luminary099",
+      "file": "THE_LUNAR_LANDING.agc",
+      "title": "P68 · Confirming touchdown",
+      "note": "Once the crew confirmed landing, the computer could switch from flying Eagle to keeping track of its position on the Moon.",
+      "sections": [
+        {
+          "first": 277,
+          "focus": 298,
+          "lines": [
+            "#\tP68: LANDING CONFIRMATION",
+            "#\t*************************",
+            "",
+            "\t\tBANK\t31",
+            "\t\tSETLOC\tF2DPS*31",
+            "\t\tBANK",
+            "",
+            "\t\tCOUNT*\t$$/P6567",
+            "",
+            "LANDJUNK\tTC\tPHASCHNG",
+            "\t\tOCT\t04024",
+            "",
+            "\t\tINHINT",
+            "\t\tTC\tBANKCALL\t# ZERO ATTITUDE ERROR",
+            "\t\tCADR\tZATTEROR",
+            "",
+            "\t\tTC\tBANKCALL\t# SET 5 DEGREE DEADBAND",
+            "\t\tCADR\tSETMAXDB",
+            "",
+            "\t\tTC\tINTPRET\t\t# TO INTERPRETIVE AS TIME IS NOT CRITICAL",
+            "\t\tSET\tCLEAR",
+            "\t\t\tSURFFLAG",
+            "\t\t\tLETABORT",
+            "\t\tSET\tVLOAD",
+            "\t\t\tAPSFLAG"
+          ]
+        }
+      ]
+    },
+    "prepare": {
+      "program": "Comanche055",
+      "file": "P61-P67.agc",
+      "title": "P61 · Before reentry",
+      "note": "Columbia checks what it knows about its motion and orientation before the crew returns to the atmosphere.",
+      "sections": [
+        {
+          "first": 69,
+          "focus": 80,
+          "lines": [
+            "P61\t\tCA\tBIT14\t\t# EXTENDED VERB SHOULD BE FREE THIS CLOSE",
+            "\t\tTS\tEXTVBACT\t# TO V37",
+            "\t\t\t\t\t# LOCK OUT EXTENDED VERBS SO CAN USE TFF",
+            "\t\t\t\t\t# ROUTINES.  EXT VERB ERASE IS USED",
+            "",
+            "\t\tCS\tONE\t\t# REMOVE IF HEADSUP EVER ON UPLINK DATA",
+            "\t\tTS\tHEADSUP\t\t# PRELOAD",
+            "",
+            "\t\tTC\tS61.1\t\t# CHECK STATE VECTOR AND IMU ORIENTATION",
+            "\t\t\t\t\t# RV 60GENRET. DOES PHASCHNG, GROUP 4.",
+            "",
+            "\t\tCA\tV06N61\t\t# LAT(SPL)\tLNG(SPL)\tHEADSUP",
+            "\t\t\t\t\t# XXX.XX DEG\tXXX.XX DEG\tXXXXX.",
+            "\t\tTC\tBANKCALL",
+            "\t\tCADR\tGOFLASHR",
+            "\t\tTC\tGOTOPOOH"
+          ]
+        }
+      ]
+    },
+    "entry": {
+      "program": "Comanche055",
+      "file": "P61-P67.agc",
+      "title": "P63 · Through the atmosphere",
+      "note": "Program numbers were local to each spacecraft. Columbia’s P63 handled Earth entry while Eagle’s P63 started lunar landing.",
+      "sections": [
+        {
+          "first": 299,
+          "focus": 311,
+          "lines": [
+            "P63\t\tTC\tNEWMODEX",
+            "\t\tMM\t63",
+            "",
+            "\t\t\t\t\t\t# ARRIVE WITH EBANK = AOG.",
+            "",
+            "\t\tCA\tENTCADR\t\t\t# CONTINUE AT STARTENT AFTER CM/POSE.",
+            "",
+            "\t\t\t\t\t\t# AT END OF STATEMENT, CHANGE ADDRESS IN GOTOADDR",
+            "\t\t\t\t\t\t# TO CONTINUE AT SCALEPOP THEREAFTER.",
+            "",
+            "\t\tTS\tPOSEXIT",
+            "",
+            "\t\tCA\tV06N64\t\t\t# G\t\tVI\t\tR TO SPLSH",
+            "\t\t\t\t\t\t# XXX.XX G\tXXXX. FPS\tXXXX.X NM",
+            "\t\tTS\tENTRYVN\t\t\t# FOR DISPLAY CALL IN OVERNOUT",
+            "",
+            "\t\tCS\tONE\t\t\t# IN CASE FLAG IS LEFT AT +1 BY DAP.  THE",
+            "\t\tTS\tP63FLAG\t\t\t# -1 ASSURES THAT EXO-ATM DAP WILL NOT"
+          ]
+        }
+      ]
+    },
+    "final-entry": {
+      "program": "Comanche055",
+      "file": "P61-P67.agc",
+      "title": "P67 · Final position",
+      "note": "Late in the return, Columbia could show its position and the remaining distance to the splashdown target.",
+      "sections": [
+        {
+          "first": 471,
+          "focus": 477,
+          "lines": [
+            "V06N66\t\tVN\t0666",
+            "",
+            "\t\tBANK\t26",
+            "\t\tSETLOC\tP60S2",
+            "\t\tBANK",
+            "",
+            "P67.1\t\tCA\tV16N67\t\t\t# RTOGO\t\tLAT\t\tLONG",
+            "\t\t\t\t\t\t# XXXX.X NM\tXXX.XX DEG\tXXX.XX DEG",
+            "\t\tTC\tBANKCALL",
+            "\t\tCADR\tGOFLASH",
+            "\t\tTC\t+3\t\t\t# EFFECTIVE GOTOPOOH",
+            "\t\tTC\t+2",
+            "\t\tTC\tP67.1\t\t\t# REDO",
+            "",
+            "\t\tCS\tTHREE\t\t\t# TURN OFF ENTRY DAP"
           ]
         }
       ]

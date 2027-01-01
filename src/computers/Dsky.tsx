@@ -112,20 +112,25 @@ function Keypad({ disabled, pressed, input }: KeypadProps) {
   </div>
 }
 
-export function Dsky({ panel, ...keys }: KeypadProps & { panel?: Panel }) {
+export function Dsky({ panel, inspect, ...keys }: KeypadProps & { panel?: Panel; inspect?: (lamp: string) => void }) {
+  const Activity = inspect ? 'button' : 'span'
   const off = !panel || panel.blank
   return <div className="dsky-container">
     <div className="dsky" role="group" aria-label="DSKY display and keyboard">
       {[0, 1, 2, 3].map(n => <i className="screw" key={n} />)}
       <div className="instruments">
         <div className="lamps">
-          {rows.map((name, i) => <span key={i} className={panel?.lit.includes(name) ? 'on' : ''}
+          {rows.map((name, i) => inspect && name ?
+            <button key={i} className={panel?.lit.includes(name) ? 'on' : ''} aria-label={name+' lamp'}
+              aria-pressed={panel?.lit.includes(name)} onClick={() => inspect(name)}>{name}</button> :
+            <span key={i} className={panel?.lit.includes(name) ? 'on' : ''}
             aria-label={name ? name + (panel?.lit.includes(name) ? ' on' : ' off') : undefined}
             title={definitions[name]}>{name}</span>)}
         </div>
         <div className={off ? 'glass off' : 'glass'}>
           <div className="windows">
-            <span className={panel?.lit.includes('COMP ACTY') ? 'activity on' : 'activity'} title="Computer activity">COMP<br />ACTY</span>
+            <Activity aria-label={inspect && 'COMP ACTY lamp'} onClick={inspect && (()=>inspect('COMP ACTY'))}
+              className={panel?.lit.includes('COMP ACTY') ? 'activity on' : 'activity'} title="Computer activity">COMP<br />ACTY</Activity>
             {(['prog', 'verb', 'noun'] as const).map(field => <div key={field}>
               <b>{field.toUpperCase()}</b>
               <Digits name={field.toUpperCase()} value={panel?.[field] ?? '  '} off={off || (field !== 'prog' && panel?.flashOff)} />

@@ -70,6 +70,6 @@ export function Alarms({ state, dispatch, chapter }: Props) {
     </div>
     <h3>Why Houston called “GO”</h3>
     <p>The Executive ran urgent jobs first. Restart protection brought steering and engine control back after each overload. Jack Garman recognized the codes and advised Steve Bales. With guidance recovering between alarms and Eagle on course, Bales recommended continuing.</p>
-    <a className="source-link" href={`#/code/executive?chapter=${chapter}`}><CodeXml /> See the Executive in Luminary099</a>
+    <a className="source-link" href={`#/code/executive?chapter=${chapter}${event>=0 ? '&line='+(overflow(events[event])==='1201'?147:208) : ''}`}><CodeXml /> See the Executive in Luminary099</a>
   </section>
 }

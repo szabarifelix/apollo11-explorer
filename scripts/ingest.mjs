@@ -49,7 +49,7 @@ extract('ascent', 'Luminary099/P12', 'P12 · Leaving the Moon',
   [33, 53, 35, 'P12LM'])
 extract('braking', 'Luminary099/THE_LUNAR_LANDING', 'P63 · Braking',
   'P63 picks the settings for the descent engine. The later jump to BURNBABY puts the shared ignition routine in charge.',
-  [34, 52, 40, 'P63LM'], [249, 259, 255, 'BURNBABY'])
+  [34, 52, 40, 'P63LM'], [238, 259, 255, 'BURNBABY'])
 extract('abort', 'Luminary099/ALARM_AND_ABORT', 'Responding to overload',
   'This is where BAILOUT1, called by the Executive, saves the address of the alarm and passes control to the failure checks. A computer restart did not automatically mean abandoning the landing.',
   [189, 200, 189, 'BAILOUT1'])
@@ -64,5 +64,46 @@ for (const [prefix, program, ship, start] of [['lm', 'Luminary099', 'Eagle', 129
     'WAITLIST works like a set of alarm clocks. The caller supplies a delay in hundredths of a second and the address of a short task to run when time is up.',
     [start, start + 13, start, 'WAITLIST'])
 }
+extract('cm-idle', 'Comanche055/FRESH_START_AND_RESTART', 'P00 · Columbia at idle',
+  'Between maneuvers Columbia could leave its main flight program and return to idle. The computer still kept time and handled work in the background.',
+  [951, 967, 953, 'RELDSP'])
+extract('lm-idle', 'Luminary099/FRESH_START_AND_RESTART', 'P00 · Eagle at idle',
+  'Eagle also had an idle mode. Its housekeeping included switching off tracking and choosing which information to transmit to Earth.',
+  [852, 874, 872, 'DNLSTCOD'])
+extract('core-sets', 'Luminary099/ERASABLE_ASSIGNMENTS', 'Eight places for jobs',
+  'Each active job needs a little memory for its numbers, its priority and where it left off. This is the memory plan for those slots.',
+  [373, 384, 383, 'EIGHT SETS'])
+extract('monitor', 'Comanche055/P40-P47', 'P47 · Watching a burn',
+  'During the push toward the Moon, the Saturn stage supplied the thrust. Columbia could use P47 to measure the change in speed.',
+  [383, 396, 390, 'WAITLIST'])
+extract('target', 'Comanche055/P30-P37', 'P30 · Planning a maneuver',
+  'Before firing the engine the crew needed a time and a velocity change. P30 helped prepare those values for a later burn.',
+  [119, 133, 121, 'P30/P31'])
+extract('lm-engine', 'Luminary099/P40-P47', 'P40 · Lowering Eagle’s orbit',
+  'Eagle had its own P40. For the descent orbit insertion burn it prepared the descent engine and checked the navigation equipment.',
+  [110, 128, 113, 'P40ADRES'])
+extract('tracking', 'Luminary099/P20-P25', 'P20 · Tracking Columbia',
+  'Eagle could use radar to follow Columbia. The tracking program first had to decide whether Eagle was on the surface or in flight.',
+  [98, 116, 103, 'LUNSFCHK'])
+extract('touchdown', 'Luminary099/THE_LUNAR_LANDING', 'P68 · Confirming touchdown',
+  'Once the crew confirmed landing, the computer could switch from flying Eagle to keeping track of its position on the Moon.',
+  [277, 301, 298, 'SURFFLAG'])
+extract('prepare', 'Comanche055/P61-P67', 'P61 · Before reentry',
+  'Columbia checks what it knows about its motion and orientation before the crew returns to the atmosphere.',
+  [69, 84, 80, 'V06N61'])
+extract('entry', 'Comanche055/P61-P67', 'P63 · Through the atmosphere',
+  'Program numbers were local to each spacecraft. Columbia’s P63 handled Earth entry while Eagle’s P63 started lunar landing.',
+  [299, 316, 311, 'V06N64'])
+extract('final-entry', 'Comanche055/P61-P67', 'P67 · Final position',
+  'Late in the return, Columbia could show its position and the remaining distance to the splashdown target.',
+  [471, 485, 477, 'V16N67'])
+
 mkdirSync('src/data/agc', { recursive: true })
 writeFileSync('src/data/agc/excerpts.json', JSON.stringify({ repo, commit, files }, null, 2) + '\n')
+
+// Store the complete listings as a separate asset, outside the JS module graph.
+const paths = execFileSync('git', ['-C', checkout, 'ls-tree', '-r', '--name-only', commit, 'Comanche055', 'Luminary099'],
+  { encoding:'utf8' }).trim().split('\n').filter(path => path.endsWith('.agc'))
+const listings = Object.fromEntries(paths.map(path => [path, execFileSync('git', ['-C', checkout, 'show', commit + ':' + path], { encoding:'utf8' })]))
+writeFileSync('src/data/agc/listings.json', JSON.stringify(listings, null, 2) + '\n')
+writeFileSync('public/notices/apollo-11.txt', execFileSync('git', ['-C', checkout, 'show', commit + ':LICENSE.md']))

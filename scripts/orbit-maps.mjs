@@ -12,8 +12,7 @@ function chunk(type, bytes) {
   const data = Buffer.concat([Buffer.from(type), bytes])
   return Buffer.concat([uint(bytes.length), data, uint(crc32(data))])
 }
-function bake(name, width, pixel) {
-  const height = width / 2
+function bake(name, width, pixel, height = width / 2) {
   const rows = Buffer.alloc((width * 3 + 1) * height)
   let i = 0
   for (let y = 0; y < height; y++) {
@@ -104,6 +103,17 @@ bake('regolith',w,(x,y) => [
   128+83*(terrain[index(x,y+1)]-terrain[index(x,y-1)]),
   rock[index(x,y)],
 ])
+
+// Orthographic near side for the lightweight, two-dimensional orbit sandbox.
+bake('moon-disc',640,(x,y) => {
+  const u=(x-320)/320, v=(y-320)/320
+  const z=Math.sqrt(Math.max(0,1-u*u-v*v))
+  const a=Math.round(w*(.5+Math.atan2(u,z)/(2*Math.PI))), b=Math.round(h*(.5+Math.asin(v)/Math.PI))
+  const relief=.44*(terrain[index(a+1,b)]-terrain[index(a-1,b)])+.21*(terrain[index(a,b+1)]-terrain[index(a,b-1)])
+  const sun=-.77*u-.36*v+.53*z
+  const light=rock[index(a,b)]*(.09+clamp(6*sun+.5)*(.14+Math.max(0,sun+relief)**.7))
+  return [light+4,light+7,light+12]
+},640)
 
 // Hand-drawn continental silhouettes, noise-displaced coasts and cloud bands.
 const continents = [

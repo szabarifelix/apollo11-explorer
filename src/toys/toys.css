@@ -1,0 +1,138 @@
+.toy { padding-block: 22px 50px; width: min(91%,1200px) }
+.toy-top,.toy-top nav,.toy-top nav a,.toy-title,.toy-title a,.toy-row,.toy-panel label,.toy-panel .switch { display:flex; align-items:center; gap:9px }
+.toy-top,.toy-title,.toy-row,.toy-panel label,.toy-panel .switch { justify-content:space-between }
+.toy-top .back,.toy-top nav a,.toy-title a { font-size:14px; font-weight:550; color:#b8c5d5 }
+.toy-top nav { background:#101720; border:1px solid #293441; padding:4px; border-radius:10px; gap:2px }
+.toy-top nav a { padding:9px clamp(9px,1vw,17px); border-radius:6px; justify-content:center; border:1px solid transparent }
+.toy-top nav a:hover { background:#1b2633 }
+.toy-top nav [aria-current] { color:var(--color-gold); border-color:#a27842; background:#302619 }
+.toy-title { margin:19px 0 23px; flex-wrap:wrap }
+.toy-title h1 { font-size:clamp(32px,3.3vw,46px) }
+.toy-title a,.toy-top .back:hover,.toy .inline-link { color:var(--color-gold) }
+.toy-title a:hover,.toy .inline-link:hover { text-decoration:underline }
+.toy-grid { display:grid; grid-template-columns:minmax(0,1.98fr) minmax(330px,1fr); gap:22px; align-items:start }
+.toy-stage,.toy-panel { border:1px solid #303d4c; border-radius:15px; background:var(--color-deck); min-width:0; overflow:hidden }
+.toy-panel { padding:clamp(16px,1.7vw,25px); display:grid; gap:18px }
+.toy-panel h2,.toy-stage h2 { font-size:23px }
+.toy p { color:#b9c5d3; line-height:1.55; font-size:15px }
+.toy p strong { color:white }
+.toy .fine { font-size:13px; color:#aab8ca }
+.toy-panel hr { border-color:#2b3846 }
+.toy .btn { padding:9px 13px; font-size:14px; min-height:44px; touch-action:manipulation; user-select:none }
+.toy .btn:disabled { opacity:.45 }
+.toy-panel label,.toy-panel .switch { width:100%; font-size:15px; font-weight:580 }
+.toy-panel output { font:500 16px Plex; color:var(--color-gold) }
+.toy input[type=range] { width:100%; height:24px; margin:7px 0 0; cursor:pointer; accent-color:var(--color-gold); display:block }
+.switch i { width:43px; padding:3px; border-radius:20px; background:#465566; transition:background .2s }
+.switch i:before { content:''; display:block; border-radius:50%; width:18px; height:18px; background:white; transition:transform .2s }
+.switch[aria-checked=true] i { background:#1b9467 }
+.switch[aria-checked=true] i:before { transform:translateX(19px) }
+.toy-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:13px 0; padding:17px 0; background:#101922 }
+.toy-stats div { padding-left:clamp(10px,1.6vw,23px) }
+.toy-stats div + div { border-left:1px solid #30404e }
+.toy-stats dt,.toy-caption { font:500 12px/1.5 Plex; letter-spacing:.08em; color:#b1c2d4; text-transform:uppercase }
+.toy-stats dd { font:500 clamp(17px,1.65vw,24px)/1.4 Plex; color:var(--color-mint); margin-top:3px; white-space:nowrap }
+.toy-stats small { color:#aabbcc; font-size:.65em }
+.toy-stats .caution,.toy .caution { color:var(--color-gold) }
+.toy-note { margin-top:16px; max-width:80ch }
+.flight-screen { position:relative; background:#03070c }
+.flight-screen canvas { width:100%; display:block; aspect-ratio:1.85 }
+.flight-tag { position:absolute; left:3%; top:5%; display:flex; align-items:center; gap:8px; color:#e4ecf7 }
+.flight-tag:before { content:''; background:var(--color-mint); width:7px; height:7px; border-radius:50%; box-shadow:0 0 10px #6de5ad99 }
+.outcome { position:absolute; inset:0; background:#040b15bb; display:grid; place-content:center; padding:15px; text-align:center; gap:10px; justify-items:center }
+.outcome h2 { font-size:clamp(24px,3vw,40px) }
+.toy-row .btn { flex:1 }
+.toy-row .btn.square { flex:none }
+.flight-checks { display:grid; gap:6px; font-size:14px; color:#c7d2df }
+.flight-checks div { display:flex; align-items:center; gap:9px }
+.flight-checks svg { width:16px; height:16px; color:#8593a6 }
+.flight-checks .safe { color:var(--color-mint) }
+@media(max-width:1050px) {
+ .toy-top { flex-wrap:wrap; gap:16px }
+ .toy-grid { gap:15px; grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr) }
+}
+@media(max-width:850px) {
+ .toy-grid { grid-template-columns:100% }
+ .toy-top nav { width:100% }
+ .toy-top nav a { flex:1; padding-inline:3px; white-space:nowrap; font-size:13px; gap:5px }
+ .toy-panel { gap:14px }
+ .toy { max-width:710px }
+}
+@media(max-width:640px) {
+ .toy { padding-top:14px; width:94% }
+ .toy-top { gap:11px }
+ .toy-top .back { font-size:12px }
+ .toy-top nav { display:grid; grid-template-columns:1fr 1fr }
+ .toy-top nav a { padding:7px }
+ .toy-title { margin:15px 0; gap:6px }
+ .toy-title h1 { font-size:27px }
+ .toy-title a { font-size:12px; gap:4px }
+ .toy-stats { padding:11px 0 }
+ .toy-stats dt,.flight-tag { font-size:10px; letter-spacing:.025em }
+ .toy-stats dd { font-size:15px }
+ .toy-stats div { padding-left:7px }
+ .toy-stats small { font-size:10px }
+ .toy-row { gap:6px }
+ .toy .btn { padding-inline:9px; font-size:13px }
+ .flight-screen canvas { aspect-ratio:1.55 }
+}
+@media(max-width:390px) {
+ .toy-stats dd { font-size:13px }
+ .toy-stats small { display:block }
+}
+.orbit-plot { width:100%; background:radial-gradient(ellipse at 50% 40%,#132438,#03070d 74%) }
+.orbit-bar { padding:10px 15px; border-block:1px solid #293849 }
+.orbit-bar .btn { flex:none; padding:8px; min-height:36px }
+.orbit-bar span { margin-right:auto }
+.orbit-toy .toy-stats dd { font-size:clamp(14px,1.4vw,20px) }
+.orbit-toy .toy-panel { gap:13px }
+.orbit-toy .toy-row .btn { padding-inline:5px; font-size:13px }
+.orbit-toy .btn { min-height:38px }
+@media(max-width:640px) {
+ .orbit-bar { flex-wrap:wrap; padding:9px }
+ .orbit-bar span { order:4; width:100% }
+ .orbit-bar button:first-child { margin-right:auto }
+ .orbit-toy .toy-stats { grid-template-columns:repeat(2,1fr) }
+}
+.explorer.toy-grid { grid-template-columns:1.15fr 1fr }
+.explorer .console-stage { padding-bottom:36px }
+.explorer .lamps button:hover,.explorer .activity:hover { outline:2px solid #ffba54 }
+.explorer .activity:not(.on) { color:#74a985 }
+.explorer .toy-panel h2 { font:500 30px Plex }
+.explorer .keypad button[data-pressed=true] span { outline:2px solid var(--color-gold) }
+@media(max-width:850px) {
+ .explorer.toy-grid { grid-template-columns:100% }
+ .explorer .console-stage { padding-bottom:24px; gap:15px }
+ .explorer .dsky-container { max-width:370px }
+}
+.overload { grid-template-columns:minmax(0,1.7fr) minmax(340px,1fr) }
+.queue { background:linear-gradient(135deg,#14202c,#0b121a) }
+.slots,.vac { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px }
+.slots li,.vac div { display:flex; align-items:center; gap:13px; padding:11px 15px; border:1px dashed #354355; border-radius:8px; color:#94a3b6; font-size:15px; transition:background .3s }
+.slots li span { font:500 14px Plex; opacity:.85 }
+.slots li svg { margin-left:auto }
+.slots li small { display:block; font-size:12px; opacity:.9 }
+.slots [data-state=protected],.vac div:first-child { border:1px solid #34775d; background:#10352e; color:#87f4c7 }
+.slots [data-state=low],.vac [data-used=true]:not(:first-child) { border:1px solid #82623a; color:#ffcb83; background:#392c20 }
+.slots [data-state=drop],.queue .alarm { color:#ffac91; background:#421f1a; border:1px solid #a5503b }
+.slots [data-state=drop] { text-decoration:line-through }
+.vac { grid-template-columns:repeat(5,1fr) }
+.vac div { justify-content:center; padding:10px 0; font:500 13px Plex }
+.report { display:flex; gap:14px; align-items:center; padding:15px; border-radius:9px; color:var(--color-mint); background:#102924; border:1px solid #245446 }
+.report p { font-size:13px; margin-top:4px }
+@media(max-width:850px) { .overload { grid-template-columns:100% } }
+@media(max-width:600px) {
+ .slots li { font-size:13px; gap:7px; padding:9px 6px }
+ .slots li small,.slots li span { font-size:10px }
+ .slots svg { display:none }
+ .vac div { font-size:10px }
+ .queue { padding:12px; gap:10px }
+ .queue .toy-caption { font-size:11px }
+ .report { padding:10px }
+}
+@media(max-width:850px) {
+ .toy-grid:has(.toy-note) > div:first-child { display:contents }
+ .toy .toy-note { order:3; margin-top:0 }
+ .toy-panel:has(.flight-checks) { gap:10px }
+ .toy-panel:has(.flight-checks) .btn { touch-action:none }
+}
