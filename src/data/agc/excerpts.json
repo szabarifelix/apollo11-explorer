@@ -1,0 +1,685 @@
+{
+  "repo": "https://github.com/chrislgarry/Apollo-11",
+  "commit": "d2474c779319edc653d745d397222b99431ca57f",
+  "files": {
+    "self-check": {
+      "program": "Comanche055",
+      "file": "AGC_BLOCK_TWO_SELF-CHECK.agc",
+      "title": "Checking memory",
+      "note": "When no urgent work needed doing, the computer could test itself. ERASCHK sets the first and last addresses to check in its erasable memory. Think of these as numbered drawers.",
+      "sections": [
+        {
+          "first": 219,
+          "focus": 234,
+          "lines": [
+            "CHECKNJ\t\tEXTEND",
+            "\t\tQXCH\tSELFRET\t\t# SAVE RETURN ADDRESS WHILE TESTING NEWJOB",
+            "\t\tTC\tPOSTJUMP\t# TO SEE IF ANY JOBS HAVE BECOME ACTIVE.",
+            "\t\tCADR\tADVAN",
+            "",
+            "SELFCHK\t\tTC\tSMODECHK\t# ** CHARLEY, COME IN HERE",
+            "",
+            "# SKEEP7 HOLDS LOWEST OF TWO ADDRESSES BEING CHECKED.",
+            "# SKEEP6 HOLDS B(X+1).",
+            "# SKEEP5 HOLDS B(X).",
+            "# SKEEP4 HOLDS C(EBANK) DURING ERASLOOP AND CHECKNJ.",
+            "# Page 1398",
+            "# SKEEP3 HOLDS LAST ADDRESS BEING CHECKED (HIGHEST ADDRESS).",
+            "# SKEEP2 CONTROLS CHECKING OF NON-SWITCHABLE ERASABLE MEMORY WITH BANK NUMBERS IN EB.",
+            "# ERASCHK TAKES APPROXMATELY 7 SECONDS",
+            "ERASCHK\t\tCA\tS+1",
+            "\t\tTS\tSKEEP2",
+            "0EBANK\t\tCA\tS+ZERO",
+            "\t\tTS\tEBANK",
+            "\t\tCA\tERASCON3\t# 01461",
+            "\t\tTS\tSKEEP7\t\t# STARTING ADDRESS",
+            "\t\tCA\tS10BITS\t\t# 01777",
+            "\t\tTS\tSKEEP3\t\t# LAST ADDRESS CHECKED",
+            "\t\tTC\tERASLOOP"
+          ]
+        },
+        {
+          "first": 40,
+          "focus": 51,
+          "lines": [
+            "# \tPROGRAM HAS TWO MAIN PARTS. THE FIRST IS SELF-CHECK WHICH RUNS AS A ZERO PRIORITY JOB WITH NO CORE SET, AS",
+            "# PART OF THE BACK-UP IDLE LOOP. THE SECOND IS SHOW-BANKSUM WHICH RUNS AS A REGULAR EXECUTIVE JOB WITH ITS OWN",
+            "# STARTING VERB.",
+            "# \tTHE PURPOSE OF SELF-CHECK IS TO CHECK OUT VARIOUS PARTS OF THE COMPUTER AS OUTLINED BELOW IN THE OPTIONS.",
+            "# \tTHE PURPOSE OF SHOW-BANKSUM IS TO DISPLAY THE SUM OF EACH BANK , ONE AT A TIME.",
+            "# \tIN ALL THERE ARE  7 POSSIBLE OPTIONS IN THIS BLOCK II VERSION OF SELF-CHECK. MORE DETAIL DESCRIPTION MAY BE",
+            "# FOUND IN E-2065 BLOCK II AGC SELF-CHECK AND SHOW BANKSUM BY EDWIN D. SMALLY DECEMBER 1966, AND ADDENDA 2 AND 3.",
+            "# \tTHE DIFFERENT OPTIONS ARE CONTROLLED BY PUTTING DIFFERENT NUMBERS IN THE SMODE REGISTER (NOUN 27). BELOW IS",
+            "# A DESCRIPTION OF WHAT PARTS OF THE COMPUTER THAT ARE CHECKED BY THE OPTIONS, AND THE CORRESPONDING NUMBER, IN",
+            "# OCTAL, TO LOAD INTO SMODE.",
+            "# +-4\tERASABLE MEMORY",
+            "# +-5\tFIXED MEMORY",
+            "# +-1,2,3,6,7,10   EVERYTHING IN OPTIONS 4 AND 5."
+          ]
+        }
+      ]
+    },
+    "pinball": {
+      "program": "Comanche055",
+      "file": "PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+      "title": "The VERB and NOUN keys",
+      "note": "The VERB key clears the old action number. NOUN does the same for the data number. Both use the same instructions at NVCOM to get the display ready for typing.",
+      "sections": [
+        {
+          "first": 603,
+          "focus": 603,
+          "lines": [
+            "VERB\t\tCAF\tZERO",
+            "\t\tTS\tVERBREG",
+            "\t\tCAF\tVD1",
+            "NVCOM\t\tTS\tDSPCOUNT",
+            "\t\tTC\t2BLANK",
+            "\t\tCAF\tONE",
+            "\t\tTS\tDECBRNCH\t# SET FOR DEC V/N CODE",
+            "\t\tCAF\tZERO",
+            "\t\tTS\tREQRET\t\t# SET FOR ENTPAS0",
+            "\t\tCAF\tENDINST\t\t# IF DSPALARM OCCURS BEFORE FIRST ENTPAS0",
+            "\t\tTS\tENTRET\t\t# OR NVSUB, ENTRET MUST ALREADY BE SET",
+            "\t\t\t\t\t# TO TC ENDOFJOB",
+            "\t\tTC\tENDOFJOB",
+            "NOUN\t\tCAF\tZERO",
+            "\t\tTS\tNOUNREG",
+            "\t\tCAF\tND1\t\t# ND1, OCT 21 (DEC 17)",
+            "\t\tTC\tNVCOM"
+          ]
+        },
+        {
+          "first": 46,
+          "focus": 47,
+          "lines": [
+            "# THE LANGUAGE OF COMMUNICATION WITH THE PROGRAM IS A PAIR OF WORDS",
+            "# KNOWN AS VERB AND NOUN.  EACH OF THESE IS REPRESENTED BY A 2 CHARACTER",
+            "# DECIMAL NUMBER.  THE VERB CODE INDICATES WHAT ACTION IS TO BE TAKEN, THE",
+            "# NOUN CODE INDICATES TO WHAT THIS ACTION IS APPLIED.  NOUNS USUALLY",
+            "# REFER TO A GROUP OF ERASABLE REGISTERS.",
+            "#",
+            "# VERBS ARE GROUPED INTO DISPLAYS, LOADS, MONITORS (DISPLAYS THAT ARE",
+            "# UPDATED ONCE PER SECOND), SPECIAL FUNCTIONS, AND EXTENDED VERBS (THESE",
+            "# ARE OUTSIDE OF THE DOMAIN OF PINBALL AND CAN BE FOUND UNDER LOG SECTION"
+          ]
+        },
+        {
+          "first": 972,
+          "focus": 976,
+          "lines": [
+            "\t\tCADR\tVBRQWAIT\t# VB31 REQUEST WAITLIST",
+            "\t\tCADR\tVBRESEQ\t\t# VB32 RESEQUENCE",
+            "\t\tCADR\tVBPROC\t\t# VB33 PROCEED WITHOUT DATA",
+            "\t\tCADR\tVBTERM\t\t# VB34 TERMINATE CURRENT TEST OR LOAD REQ",
+            "\t\tCADR\tVBTSTLTS\t# VB35 TEST LIGHTS",
+            "\t\tCADR\tSLAP1\t\t# VB36 FRESH START",
+            "\t\tCADR\tMMCHANG\t\t# VB37 CHANGE MAJOR MODE",
+            "\t\tCADR\tGODSPALM\t# VB38 SPARE"
+          ]
+        }
+      ]
+    },
+    "launch": {
+      "program": "Comanche055",
+      "file": "P11.agc",
+      "title": "P11 · Monitoring launch",
+      "note": "P11 watches the climb from inside Columbia. Notice how early the team prepared for a computer restart: REP11 marks where to resume. The Saturn V had its own guidance system.",
+      "sections": [
+        {
+          "first": 158,
+          "focus": 162,
+          "lines": [
+            "P11\t\tCA\tEBANK3",
+            "\t\tTS\tEBANK",
+            "",
+            "\t\tEXTEND",
+            "\t\tDCA\tREP11S\t\t# DIRECT RESTARTS TO REP11",
+            "\t\tDXCH\t-PHASE3",
+            "\t\tCS\tZERO",
+            "\t\tZL",
+            "\t\tTS\tLIFTTEMP",
+            "\t\tDXCH\t-PHASE5\t\t# INACTIVE GROUP 5, PRELAUNCH PROTECTION",
+            "P11+7\t\tEXTEND",
+            "\t\tDCA\tREP11SA",
+            "\t\tDXCH\tTLIFTOFF",
+            "",
+            "\t\tEXTEND",
+            "\t\tDCA\tTIME2",
+            "\t\tDXCH\tLIFTTEMP\t# FOR RESTARTS",
+            "",
+            "\t\tCA\tZERO",
+            "\t\tZL"
+          ]
+        },
+        {
+          "first": 46,
+          "focus": 52,
+          "lines": [
+            "#\tP11 IS INITIATED BY",
+            "",
+            "#\t\tA) GYROCOMPASS PRG P02 WHEN LIFTOFF DISCRETE IS RECEIVED OR",
+            "#\t\tB) BACKUP THRU VERB 75 ENTER",
+            "",
+            "#\tPROGRAM WILL",
+            "#\t\t1. ZERO CMC CLOCK AT LIFTOFF (OR UPON RECEIPT OF BACKUP)",
+            "#\t\t2. UPDATE TEPHEM TO TIME CMC CLOCK WAS ZEROED",
+            "#\t\t3. INITIATE SERVICER AT PREREAD1",
+            "#\t\t4. CHANGE MAJOR MODE TO 11",
+            "#\t\t5. CLEAR DSKY IN CASE OF V 75",
+            "#\t\t6. STORE LIFTOFF IMU-CDU ANGLES FOR ATT. ERROR DISPLAY",
+            "#\t\t7. TERMINATE GYROCOMPASSING\t-  -",
+            "#\t\t8. COMPUTE INITIAL VECTORS\tRN, VN            -  -  -",
+            "#\t\t9. COMPUTE REFSMMAT FOR PRELAUNCH ALIGNMENT WHERE U ,U ,U ARE",
+            "#\t\t\t-         -                                X  Y  Z"
+          ]
+        }
+      ]
+    },
+    "engine": {
+      "program": "Comanche055",
+      "file": "P40-P47.agc",
+      "title": "P40 · Firing the main engine",
+      "note": "Columbia uses the engine on its service module to change course. P40 sets up the engine force and saves the planned moment of ignition (TIG) before checking the navigation system.",
+      "sections": [
+        {
+          "first": 44,
+          "focus": 60,
+          "lines": [
+            "\t\tCOUNT\t24/P40",
+            "",
+            "P40CSM\t\tTC\tDOWNFLAG",
+            "\t\tADRES\tENG2FLAG",
+            "",
+            "\t\tTC\tINTPRET",
+            "\t\tSLOAD\tBOFF",
+            "\t\t\tECSTEER\t\t# IS THIS AN EXTERNAL DELTA V BURN",
+            "\t\t\tXDELVFLG",
+            "\t\t\tP40S/C\t\t# NO\tCSTEER = ECSTEER",
+            "\t\tDLOAD\t\t\t# YES\tCSTEER = ZERO",
+            "\t\t\tHI6ZEROS",
+            "P40S/C\t\tSTODL\tCSTEER",
+            "\t\t\tFENG\t\t# SET UP THRUST FOR P40 20,000 LBS",
+            "P40S/F\t\tSTODL\tF\t\t# P41 ENTERS HERE",
+            "\t\t\tTIG\t\t# ORIGINAL TIG MAY BE SLIPPED BY P40S/SV",
+            "\t\tSTORE\tNOMTIG\t\t# SET ORIGINAL TIME OF IGNITION FOR S40.9",
+            "",
+            "\t\tEXIT",
+            "\t\tTC\tBANKCALL",
+            "\t\tCADR\tR02BOTH\t\t# IMU STATUS CHECK"
+          ]
+        }
+      ]
+    },
+    "ignition": {
+      "program": "Luminary099",
+      "file": "BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc",
+      "title": "Burn, baby, burn",
+      "note": "Several programs, including P63 for landing and P12 for liftoff, share this ignition sequence. BURNBABY starts by marking a safe restart point, then clears an old velocity total.",
+      "sections": [
+        {
+          "first": 45,
+          "focus": 45,
+          "lines": [
+            "# BURN, BABY, BURN -- MASTER IGNITION ROUTINE",
+            "",
+            "\t\tBANK\t36",
+            "\t\tSETLOC\tP40S",
+            "\t\tBANK",
+            "\t\tEBANK=\tWHICH",
+            "\t\tCOUNT*\t$$/P40",
+            "",
+            "# THE MASTER IGNITION ROUTINE IS DESIGNED FOR USE BY THE FOLLOWING LEM PROGRAMS:  P12, P40, P42, P61, P63.",
+            "# IT PERFORMS ALL FUNCTIONS IMMEDIATELY ASSOCIATED WITH APS OR DPS IGNITION:  IN PARTICULAR, EVERYTHING LYING",
+            "# BETWEEN THE PRE-IGNITION TIME CHECK -- ARE WE WITHIN 45 SECONDS OF TIG? -- AND TIG + 26 SECONDS, WHEN DPS",
+            "# PROGRAMS THROTTLE UP."
+          ]
+        },
+        {
+          "first": 156,
+          "focus": 159,
+          "lines": [
+            "#\tGENERAL PURPOSE IGNITION ROUTINES",
+            "#\t*********************************",
+            "",
+            "BURNBABY\tTC\tPHASCHNG\t# GROUP 4 RESTARTS HERE",
+            "\t\tOCT\t04024",
+            "",
+            "\t\tCAF\tZERO\t\t# EXTIRPATE JUNK LEFT IN DVTOTAL",
+            "\t\tTS\tDVTOTAL",
+            "\t\tTS\tDVTOTAL +1",
+            "",
+            "\t\tTC\tBANKCALL\t# P40AUTO MUST BE BANKCALLED EVEN FROM ITS",
+            "\t\tCADR\tP40AUTO\t\t# OWN BANK TO SET UP RETURN PROPERLY",
+            "",
+            "B*RNB*B*\tEXTEND",
+            "\t\tDCA\tTIG\t\t# STORE NOMINAL TIG FOR OBLATENESS COMP.",
+            "\t\tDXCH\tGOBLTIME\t# AND FOR P70 OR P71."
+          ]
+        }
+      ]
+    },
+    "executive": {
+      "program": "Luminary099",
+      "file": "EXECUTIVE.agc",
+      "title": "The 1202 and 1201 alarms",
+      "note": "The Executive searches for a free job slot (a core set). If it runs out, it calls BAILOUT1 with 1202. Running out of extra math workspaces (VAC areas) instead gives 1201.",
+      "sections": [
+        {
+          "first": 192,
+          "focus": 208,
+          "lines": [
+            "\t\tINDEX\tNEWJOB\t\t# THIS INDEX INSTRUCTION INSURES THAT THE",
+            "\t\tCS\tPRIORITY\t# HIGHEST ACTIVE PRIORITY WILL BE COMPARED",
+            "\t\tAD\tNEWPRIO\t\t# WITH THE NEW PRIORITY TO SEE IF NEWJOB",
+            "\t\tEXTEND\t\t\t# SHOULD BE SET TO SIGNAL A SWITCH.",
+            "\t\tBZMF\tENDFIND",
+            "\t\tCA\tLOCCTR\t\t# LOCCTR IS LEFT SET AT THIS CORE SET IF",
+            "\t\tTS\tNEWJOB\t\t# THE CALLER WANTS TO LOAD ANY MPAC",
+            "\t\tTCF\tENDFIND\t\t# REGISTERS, ETC.",
+            "",
+            "NEXTCORE\tCAF\tCOREINC",
+            "\t\tADS\tLOCCTR",
+            "\t\tCCS\tEXECTEM2",
+            "\t\tTCF\tNOVAC3",
+            "\t\tLXCH\tEXECTEM1",
+            "\t\tCA\tQ",
+            "\t\tTC\tBAILOUT1\t# NO CORE SETS AVAILABLE.",
+            "\t\tOCT\t1202"
+          ]
+        },
+        {
+          "first": 137,
+          "focus": 147,
+          "lines": [
+            "\t\tTCF\tVACFOUND",
+            "\t\tCCS\tVAC3USE",
+            "\t\tTCF\tVACFOUND",
+            "\t\tCCS\tVAC4USE",
+            "\t\tTCF\tVACFOUND",
+            "\t\tCCS\tVAC5USE",
+            "\t\tTCF\tVACFOUND",
+            "\t\tLXCH\tEXECTEM1",
+            "\t\tCA\tQ",
+            "\t\tTC\tBAILOUT1",
+            "\t\tOCT\t1201\t\t# NO VAC AREAS.",
+            "",
+            "VACFOUND\tAD\tTWO\t\t# RESERVE THIS VAC AREA BY STORING A ZERO"
+          ]
+        }
+      ]
+    },
+    "approach": {
+      "program": "Luminary099",
+      "file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+      "title": "P64 · Finding the landing point",
+      "note": "STARTP64 changes the program number to 64. Farther down, P64DISPS checks how much time is left to move the target. V06N64 shows the crew where to look through the window.",
+      "sections": [
+        {
+          "first": 260,
+          "focus": 260,
+          "lines": [
+            "STARTP64\tTC\tNEWMODEX",
+            "\t\tDEC\t64",
+            "\t\tCA\tDELTTFAP\t# AUGMENT TTF/8",
+            "\t\tADS\tTTF/8TMP",
+            "\t\tCA\tBIT12\t\t# ENABLE RUPT10",
+            "\t\tEXTEND",
+            "\t\tWOR\tCHAN13",
+            "\t\tTC\tDOWNFLAG\t# INITIALIZE REDESIGNATION FLAG",
+            "\t\tADRES\tREDFLAG"
+          ]
+        },
+        {
+          "first": 856,
+          "focus": 865,
+          "lines": [
+            "P64DISPS\tCA\tTREDES\t\t# HAS TREDES REACHED ZERO?",
+            "\t\tEXTEND",
+            "\t\tBZF\tRED-OVER\t# YES: CLEAR REDESIGNATION FLAG",
+            "",
+            "\t\tCS\tFLAGWRD6\t# NO:  IS REDFLAG SET?",
+            "\t\tMASK\tREDFLBIT",
+            "\t\tEXTEND",
+            "\t\tBZF\tREDES-OK\t# YES:  DO STATIC DISPLAY",
+            "",
+            "\t\tCAF\tV06N64\t\t# OTHERWISE USE FLASHING DISPLAY",
+            "\t\tTC\tBANKCALL",
+            "\t\tCADR\tREFLASHR",
+            "\t\tTCF\tGOTOPOOH\t# TERMINATE",
+            "\t\tTCF\tP64CEED\t\t# PROCEED\tPERMIT REDESIGNATIONS",
+            "\t\tTCF\tP64DISPS\t# RECYCLE",
+            "# Page 815",
+            "\t\tTCF\tENDLLJOB",
+            "",
+            "P64CEED\t\tCAF\tZERO"
+          ]
+        }
+      ]
+    },
+    "guidance": {
+      "program": "Luminary099",
+      "file": "LUNAR_LANDING_GUIDANCE_EQUATIONS.agc",
+      "title": "P66 · Taking the controls",
+      "note": "If the astronaut clicks the rate-of-descent switch, the computer branches to STARTP66. Farther up the listing, a programmer left a very human note beside a call to STOPRATE.",
+      "sections": [
+        {
+          "first": 200,
+          "focus": 208,
+          "lines": [
+            "P66NOW?\t\tCS\tMODREG",
+            "\t\tAD\tDEC66",
+            "\t\tEXTEND",
+            "\t\tBZF\tRESTART?",
+            "",
+            "\t\tCA\tRODCOUNT\t# NO. HAS THE ROD SWITCH BEEN \"CLICKED\"?",
+            "\t\tEXTEND",
+            "\t\tBZF\tGUILDRET\t# NO. CONTINUE WITH AUTOMATIC LANDING",
+            "\t\tTCF\tSTARTP66\t# YES. SWITCH INTO THE ROD MODE.",
+            "",
+            "RESTART?\tCA\tFLAGWRD1\t# HAS THERE BEEN A RESTART?",
+            "\t\tMASK\tRODFLBIT",
+            "\t\tEXTEND",
+            "\t\tBZF\tSTRTP66A\t# YES.  REINITIALIZE BUT LEAVE VDGVERT AS",
+            "\t\t\t\t\t#\tIS."
+          ]
+        },
+        {
+          "first": 174,
+          "focus": 179,
+          "lines": [
+            "VRTSTART\tTS\tWCHVERT",
+            "# Page 801",
+            "\t\tCAF\tTWO\t\t# WCHPHASE = 2 ---> VERTICAL: P65,P66,P67",
+            "\t\tTS\tWCHPHOLD",
+            "\t\tTS\tWCHPHASE",
+            "\t\tTC\tBANKCALL\t# TEMPORARY, I HOPE HOPE HOPE",
+            "\t\tCADR\tSTOPRATE\t# TEMPORARY, I HOPE HOPE HOPE",
+            "\t\tTC\tDOWNFLAG\t# PERMIT X-AXIS OVERRIDE",
+            "\t\tADRES\tXOVINFLG",
+            "\t\tTC\tDOWNFLAG",
+            "\t\tADRES\tREDFLAG",
+            "\t\tTCF\tVERTGUID"
+          ]
+        }
+      ]
+    },
+    "ascent": {
+      "program": "Luminary099",
+      "file": "P12.agc",
+      "title": "P12 · Leaving the Moon",
+      "note": "Before liftoff, Eagle checks its motion sensors (the IMU) and prepares the small rockets that move it sideways. P12LM is the starting point for the ascent program.",
+      "sections": [
+        {
+          "first": 33,
+          "focus": 35,
+          "lines": [
+            "\t\tCOUNT*\t$$/P12",
+            "",
+            "P12LM\t\tTC\tPHASCHNG",
+            "\t\tOCT\t04024",
+            "",
+            "\t\tTC\tBANKCALL",
+            "\t\tCADR\tR02BOTH\t\t# CHECK THE STATUS OF THE IMU.",
+            "",
+            "\t\tTC\tUPFLAG",
+            "\t\tADRES\tMUNFLAG",
+            "",
+            "\t\tTC\tUPFLAG\t\t# INSURE 4-JET TRANSLATION CAPABILITY.",
+            "\t\tADRES\tACC4-2FL",
+            "",
+            "\t\tTC\tUPFLAG\t\t# PREVENT R10 FROM ISSUING CROSS-POINTER",
+            "\t\tADRES\tR10FLAG\t\t# OUTPUTS.",
+            "",
+            "\t\tTC\tCLRADMOD\t# INITIALIZE RADMODES FOR R29.",
+            "",
+            "\t\tTC\tDOWNFLAG\t# CLEAR RENDEZVOUS FLAG FOR P22",
+            "\t\tADRES\tRNDVZFLG"
+          ]
+        }
+      ]
+    },
+    "braking": {
+      "program": "Luminary099",
+      "file": "THE_LUNAR_LANDING.agc",
+      "title": "P63 · Braking",
+      "note": "P63 picks the settings for the descent engine. The later jump to BURNBABY puts the shared ignition routine in charge.",
+      "sections": [
+        {
+          "first": 34,
+          "focus": 40,
+          "lines": [
+            "#\t*************************************",
+            "#\tP63: THE LUNAR LANDING, BRAKING PHASE",
+            "#\t*************************************",
+            "",
+            "\t\tCOUNT*\t$$/P63",
+            "",
+            "P63LM\t\tTC\tPHASCHNG",
+            "\t\tOCT\t04024",
+            "",
+            "\t\tTC\tBANKCALL\t# DO IMU STATUS CHECK ROUTINE R02",
+            "\t\tCADR\tR02BOTH",
+            "",
+            "\t\tCAF\tP63ADRES\t# INITIALIZE WHICH FOR BURNBABY",
+            "\t\tTS\tWHICH",
+            "",
+            "\t\tCAF\tDPSTHRSH\t# INITIALIZE DVMON",
+            "\t\tTS\tDVTHRUSH",
+            "\t\tCAF\tFOUR",
+            "\t\tTS\tDVCNTR"
+          ]
+        },
+        {
+          "first": 249,
+          "focus": 255,
+          "lines": [
+            "\t\tTCF\tP63SPOT3\t# PROCEED\tSEE IF HE'S LYING",
+            "",
+            "P63SPOT4\tTC\tBANKCALL\t# ENTER\t\tINITIALIZE LANDING RADAR",
+            "\t\tCADR\tSETPOS1",
+            "",
+            "\t\tTC\tPOSTJUMP\t# OFF TO SEE THE WIZARD...",
+            "\t\tCADR\tBURNBABY",
+            "",
+            "#\t---------------------------------",
+            "",
+            "#\tCONSTANTS FOR P63LM AND IGNALG"
+          ]
+        }
+      ]
+    },
+    "abort": {
+      "program": "Luminary099",
+      "file": "ALARM_AND_ABORT.agc",
+      "title": "Responding to overload",
+      "note": "This is where BAILOUT1, called by the Executive, saves the address of the alarm and passes control to the failure checks. A computer restart did not automatically mean abandoning the landing.",
+      "sections": [
+        {
+          "first": 189,
+          "focus": 189,
+          "lines": [
+            "BAILOUT1\tINHINT",
+            "\t\tDXCH\tALMCADR",
+            "\t\tCAF\tADR40400",
+            "BOTHABRT\tTS\tITEMP1",
+            "\t\tINDEX\tQ",
+            "\t\tCAF\t0",
+            "\t\tTS\tL",
+            "\t\tTCF\tCHKFAIL1",
+            "POODOO1\t\tINHINT",
+            "\t\tDXCH\tALMCADR",
+            "\t\tCAF\tADR77770",
+            "\t\tTCF\tBOTHABRT"
+          ]
+        }
+      ]
+    },
+    "cm-abort": {
+      "program": "Comanche055",
+      "file": "ALARM_AND_ABORT.agc",
+      "title": "Columbia’s alarm handler",
+      "note": "Columbia has its own BAILOUT routine. Look for ALMCADR, where the computer keeps track of where the alarm came from.",
+      "sections": [
+        {
+          "first": 141,
+          "focus": 143,
+          "lines": [
+            "\t\tCOUNT\t02/ALARM",
+            "",
+            "BAILOUT\t\tINHINT",
+            "\t\tCA\tQ",
+            "\t\tTS\tALMCADR",
+            "",
+            "\t\tTC\tBANKCALL",
+            "\t\tCADR\tVAC5STOR",
+            "",
+            "\t\tINDEX\tALMCADR",
+            "\t\tCAF\t0",
+            "\t\tTC\tBORTENT",
+            "OCT40400\tOCT\t40400",
+            "",
+            "\t\tINHINT",
+            "WHIMPER\t\tCA\tTWO",
+            "\t\tAD\tZ",
+            "\t\tTS\tBRUPT",
+            "\t\tRESUME",
+            "\t\tTC\tPOSTJUMP\t# RESUME SENDS CONTROL HERE"
+          ]
+        }
+      ]
+    },
+    "cm-executive": {
+      "program": "Comanche055",
+      "file": "EXECUTIVE.agc",
+      "title": "Columbia’s job scheduler",
+      "note": "Just like Eagle, Columbia can run out of places to keep track of jobs. Here the same number, 1202, follows a call to BAILOUT.",
+      "sections": [
+        {
+          "first": 191,
+          "focus": 205,
+          "lines": [
+            "\t\tINDEX\tNEWJOB\t\t# THIS INDEX INSTRUCTION INSURES THAT THE",
+            "\t\tCS\tPRIORITY\t# HIGHEST ACTIVE PRIORITY WILL BE COMPARED",
+            "\t\tAD\tNEWPRIO\t\t# WITH THE NEW PRIORITY TO SEE IF NEWJOB",
+            "\t\tEXTEND\t\t\t# SHOULD BE SET TO SIGNAL A SWITCH.",
+            "\t\tBZMF\tENDFIND",
+            "\t\tCA\tLOCCTR\t\t# LOCCTR IS LEFT SET AT THIS CORE SET IF",
+            "\t\tTS\tNEWJOB\t\t# THE CALLER WANTS TO LOAD ANY MPAC",
+            "\t\tTCF\tENDFIND\t\t# REGISTERS, ETC.",
+            "",
+            "NEXTCORE\tCAF\tCOREINC",
+            "\t\tADS\tLOCCTR",
+            "\t\tCCS\tEXECTEM2",
+            "\t\tTCF\tNOVAC3",
+            "\t\tTC\tBAILOUT\t\t# NO CORE SETS.",
+            "\t\tOCT\t1202"
+          ]
+        },
+        {
+          "first": 139,
+          "focus": 146,
+          "lines": [
+            "\t\tCCS\tVAC3USE",
+            "\t\tTCF\tVACFOUND",
+            "\t\tCCS\tVAC4USE",
+            "\t\tTCF\tVACFOUND",
+            "\t\tCCS\tVAC5USE",
+            "\t\tTCF\tVACFOUND",
+            "\t\tTC\tBAILOUT",
+            "\t\tOCT\t1201\t\t# NO VAC AREAS.",
+            "",
+            "VACFOUND\tAD\tTWO\t\t# RESERVE THIS VAC AREA BY STORING A ZERO",
+            "\t\tZL\t\t\t# IN ITS VAC USE REGISTER AND STORE THE"
+          ]
+        }
+      ]
+    },
+    "lm-pinball": {
+      "program": "Luminary099",
+      "file": "PINBALL_GAME_BUTTONS_AND_LIGHTS.agc",
+      "title": "Eagle’s keyboard",
+      "note": "The two spacecraft shared a keyboard language. Compare this with Columbia’s code: both use VERBREG and NOUNREG as storage for the crew’s entries.",
+      "sections": [
+        {
+          "first": 658,
+          "focus": 671,
+          "lines": [
+            "VERB\t\tCAF\tZERO",
+            "\t\tTS\tVERBREG",
+            "\t\tCAF\tVD1",
+            "NVCOM\t\tTS\tDSPCOUNT",
+            "\t\tTC\t2BLANK",
+            "\t\tCAF\tONE",
+            "\t\tTS\tDECBRNCH\t# SET FOR DEC V/N CODE",
+            "\t\tCAF\tZERO",
+            "\t\tTS\tREQRET\t\t# SET FOR ENTPAS0",
+            "\t\tCAF\tENDINST\t\t# IF DSPALARM OCCURS BEFORE FIRST ENTPAS0",
+            "\t\tTS\tENTRET\t\t# OR NVSUB, ENTRET MUST ALREADY BE SET",
+            "\t\t\t\t\t# TO TC ENDOFJOB",
+            "\t\tTC\tENDOFJOB",
+            "NOUN\t\tCAF\tZERO",
+            "\t\tTS\tNOUNREG",
+            "\t\tCAF\tND1\t\t# ND1, OCT 21 (DEC 17)",
+            "\t\tTC\tNVCOM"
+          ]
+        }
+      ]
+    },
+    "lm-waitlist": {
+      "program": "Luminary099",
+      "file": "WAITLIST.agc",
+      "title": "Eagle’s timer queue",
+      "note": "WAITLIST works like a set of alarm clocks. The caller supplies a delay in hundredths of a second and the address of a short task to run when time is up.",
+      "sections": [
+        {
+          "first": 129,
+          "focus": 129,
+          "lines": [
+            "WAITLIST\tINHINT",
+            "\t\tXCH\tQ\t\t# SAVE DELTA T IN Q AND RETURN IN",
+            "\t\tTS\tWAITEXIT\t# WAITEXIT.",
+            "\t\tEXTEND",
+            "\t\tINDEX\tWAITEXIT\t# IF TWIDDLING, THE TS SKIPS TO HERE",
+            "\t\tDCA\t0\t\t# PICK UP 2CADR OF TASK.",
+            " -1\t\tTS\tWAITADR\t\t# BBCON WILL REMAIN IN L",
+            "DLY2\t\tCAF\tWAITBB\t\t# ENTRY FROM FIXDELAY AND VARDELAY.",
+            "\t\tXCH\tBBANK",
+            "\t\tTCF\tWAIT2",
+            "",
+            "# RETURN TO CALLER AFTER TASK INSERTION:",
+            "",
+            "LVWTLIST\tDXCH\tWAITEXIT"
+          ]
+        }
+      ]
+    },
+    "cm-waitlist": {
+      "program": "Comanche055",
+      "file": "WAITLIST.agc",
+      "title": "Columbia’s timer queue",
+      "note": "WAITLIST works like a set of alarm clocks. The caller supplies a delay in hundredths of a second and the address of a short task to run when time is up.",
+      "sections": [
+        {
+          "first": 138,
+          "focus": 138,
+          "lines": [
+            "WAITLIST\tINHINT",
+            "\t\tEXTEND",
+            "\t\tBZMF\tWATLST0-",
+            "\t\tXCH\tQ\t\t# SAVE DELTA T IN Q AND RETURN IN",
+            "\t\tTS\tWAITEXIT\t# WAITEXIT.",
+            "\t\tEXTEND",
+            "\t\tINDEX\tWAITEXIT\t# IF TWIDDLING, THE TS SKIPS TO HERE",
+            "\t\tDCA\t0\t\t# PICK UP 2CADR OF TASK.",
+            "\t-1\tTS\tWAITADR\t\t# BBCON WILL REMAIN IN L",
+            "DLY2\t\tCAF\tWAITBB\t\t# ENTRY FROM FIXDELAY AND VARDELAY.",
+            "\t\tXCH\tBBANK",
+            "\t\tTCF\tWAIT2",
+            "",
+            "WATLST0-\tTC\tPOODOO"
+          ]
+        }
+      ]
+    }
+  }
+}

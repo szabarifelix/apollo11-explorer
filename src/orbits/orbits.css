@@ -1,0 +1,192 @@
+.orbits { --border: #2a3644; --steel: #abb9c9; padding-bottom: 30px }
+.orbit-heading, .orbits footer, .transport, .transport-buttons, .camera-select, .camera-tools, .warp, .warp span, .flight-data nav, .flight-data a, .tracking { display:flex; align-items:center }
+.orbit-heading, .orbits footer { justify-content:space-between; gap:12px }
+.orbit-heading { padding:clamp(20px,3.8vh,38px) 0 23px }
+.orbit-heading h1 { font-size:clamp(30px,3vw,42px) }
+.orbit-heading a { font-size:14px; color:var(--steel) }
+.orbit-heading a:hover, .orbits footer a:hover, .flight-data a:hover { color:var(--color-gold) }
+.flight-deck { background:#101720; border:1px solid var(--border); border-radius:14px; overflow:hidden }
+.flight-display { display:grid; grid-template-columns:minmax(0,1fr) clamp(322px,28vw,375px); min-height:clamp(450px,55vh,620px) }
+.space { position:relative; isolation:isolate; overflow:hidden; background:#03070e }
+.viewport, .viewport canvas { position:absolute; inset:0; width:100%; height:100% }
+.viewport canvas { cursor:grab; touch-action:none }
+.viewport canvas:active { cursor:grabbing }
+.viewport [data-tag] { pointer-events:none; position:absolute; left:0; top:0; white-space:nowrap; text-shadow:0 1px 5px #000,0 1px 3px #000,0 1px 3px #000; text-transform:uppercase; font:500 12px/1.35 Plex,monospace; letter-spacing:.075em; width:0 }
+.viewport [data-tag=earth],.viewport [data-tag=moon] { text-align:center; width:80px; margin:-6px 0 0 -40px; font-size:11px; letter-spacing:.17em; color:#c6d6e8 }
+.craft-tag { --tag: #74f2cf; margin: -54px 0 0 43px; color:var(--tag) }
+[data-tag=lm] { --tag:var(--color-gold) }
+.craft-tag::before, [data-tag=base] span::before { content:''; position:absolute; height:1px; background:currentColor; width:35px; left:-36px; top:15px; transform-origin:right; transform:rotate(-43deg); opacity:.85 }
+.craft-tag.left { margin-left:-43px; direction:rtl }
+.craft-tag.left::before { left:1px; transform-origin:left; transform:rotate(43deg) }
+.craft-tag.below { margin-top:39px }
+.craft-tag.below::before { top:0; scale:1 -1 }
+[data-tag=base] i { position:absolute; top:-7px; left:-7px; width:14px; height:14px; border-radius:50%; border:1px solid #fff; box-shadow:0 0 0 5px #ffffff30, 0 0 8px #111; background:radial-gradient(circle,#fff 28%,transparent 34%) }
+[data-tag=base] span { position:absolute; top:64px; left:58px }
+[data-tag=base] span::before { left:-72px; top:-2px; width:68px; transform-origin:right; transform:rotate(45deg) }
+[data-tag=base] small { display:block; font-size:11px; text-transform:none; letter-spacing:.01em; color:#ced7e1 }
+.camera-select, .expand-view, .camera-tools { position:absolute; border:1px solid #ffffff36; background:#0c141ee6; border-radius:7px; color:#e4e9ef }
+.camera-select, .expand-view { top:18px; height:36px }
+.camera-select { left:18px; padding:0 11px; gap:9px; font-size:13px; font-weight:550 }
+.camera-select:focus-within { outline:2px solid var(--color-gold) }
+.camera-select select { position:absolute; inset:0; cursor:pointer; opacity:0; width:100% }
+.expand-view { right:18px; width:36px }
+.camera-tools { bottom:18px; right:18px; overflow:hidden }
+.camera-tools button,.expand-view,.transport-buttons button { display:grid; place-items:center; width:36px; height:36px }
+.camera-tools button+button { border-left:1px solid #ffffff30 }
+.camera-tools svg,.expand-view svg { width:17px }
+.camera-tools button:hover,.camera-select:hover,.expand-view:hover,.warp button:hover,.program-steps button:hover { background:#233142 }
+.orbit-hint { position:absolute; left:20px; bottom:26px; font-size:12px; color:#aab8ca; pointer-events:none }
+.orbit-hint b { margin-inline:4px }
+.no-webgl { display:grid; place-items:center; align-content:center; text-align:center; gap:16px; height:100%; padding:56px 24px }
+.no-webgl h2 { font-size:26px }
+.no-webgl p { max-width:32em; color:var(--steel) }
+.flight-data { padding:clamp(22px,2.1vw,32px); display:flex; flex-direction:column; border-left:1px solid var(--border); justify-content:center }
+.tracking,.flight-data dt,.elapsed span,.warp span { font:500 11px/1.45 Plex,monospace; letter-spacing:.085em; text-transform:uppercase; color:var(--steel) }
+.tracking { color:var(--color-gold); gap:8px; margin-bottom:13px }
+.tracking span:not(.signal) { color:#7f6a4e }
+.signal { width:7px; height:7px; background:var(--color-gold); box-shadow:0 0 8px #ffba5466; border-radius:50% }
+.flight-data h2 { font-size:clamp(26px,2.15vw,33px); margin-bottom:13px; text-wrap:balance }
+.flight-data p { color:#c3cdda; font-size:clamp(14px,1.08vw,16px); line-height:1.6; min-height:8em }
+.flight-data dl { display:grid; grid-template-columns:1.15fr 1fr; gap:17px 6px; padding:20px 0; margin:20px 0; border-block:1px solid var(--border) }
+.flight-data dd { margin-top:3px; color:var(--color-mint); font:500 clamp(20px,1.62vw,24px)/1.28 Plex,monospace }
+.flight-data small { color:#b5c3d1; font-size:14px }
+.flight-data .program { grid-column:1/-1; position:relative }
+.flight-data .program small { font:500 14px Inter,sans-serif }
+.program .term { color:inherit }
+.program-steps { display:flex; position:absolute; bottom:0; right:0; gap:3px }
+.program-steps button { color:var(--steel); font:12px Plex,monospace; padding:6px; border-radius:4px; border:1px solid var(--border) }
+.program-steps button[aria-pressed=true] { color:var(--color-mint); background:#16312c; border-color:#325849 }
+.flight-data nav { gap:clamp(12px,1.35vw,22px); flex-wrap:wrap }
+.flight-data a { gap:6px; font-size:13px; font-weight:550; color:#dee6f1 }
+.flight-data a svg { width:16px; height:16px; color:#94a9c1 }
+.flight-timeline { padding:20px 24px 18px; border-top:1px solid var(--border); background:#0d141e }
+.transport { gap:20px; padding-inline:8px; margin-bottom:12px }
+.transport-buttons { gap:7px }
+.transport-buttons button { color:#dae4ee; border-radius:50% }
+.transport-buttons button:disabled { opacity:.28 }
+.transport-buttons button:not(.play):enabled:hover { color:var(--color-gold); background:#1b2633 }
+.transport-buttons svg { width:17px; fill:currentColor }
+.transport-buttons .play { color:#17150f; width:44px; height:44px; background:var(--color-gold) }
+.transport-buttons .play:hover { background:#ffce85 }
+.play svg { width:20px }
+.elapsed { border-left:1px solid #334051; padding-left:22px; display:grid; gap:2px }
+.elapsed output { font:500 24px/1.15 Plex,monospace; letter-spacing:.025em; color:var(--color-mint) }
+.elapsed b { font-weight:inherit }
+.warp { margin-left:auto; gap:4px }
+.warp span { gap:8px; margin-right:12px }
+.warp button { border-radius:5px; padding:7px 11px; font:500 13px Plex,monospace; border:1px solid transparent; color:#bdcad8 }
+.warp button[aria-pressed=true] { color:var(--color-gold); background:#ffba5412; border-color:#9c763f }
+.rail { margin-inline:calc(50% / 14); height:32px; position:relative; display:grid; align-items:center }
+.rail-line { height:3px; background:linear-gradient(to right,var(--color-gold) var(--progress),#384552 var(--progress)); border-radius:2px }
+.rail input { position:absolute; appearance:none; cursor:pointer; top:0; height:32px; margin-inline:-7px; width:calc(100% + 14px); background:transparent; z-index:2 }
+.rail input::-webkit-slider-thumb { appearance:none; width:14px; height:14px; background:var(--color-gold); border:2px solid #ffe6bc; box-shadow:0 0 0 5px #ffba5428,0 0 12px #ffba5444; border-radius:50% }
+.rail input::-moz-range-thumb { background:var(--color-gold); border:2px solid #ffe6bc; box-shadow:0 0 0 5px #ffba5428; border-radius:50% }
+.milestones { display:grid; grid-template-columns:repeat(14,1fr) }
+.milestones button { display:flex; flex-direction:column; align-items:center; gap:7px; position:relative; padding:6px 0 3px; color:#a3b1c2; font-size:clamp(11px,.88vw,13px); font-weight:530 }
+.milestones button::before { content:''; position:absolute; width:9px; height:9px; border:2px solid #536376; background:#101720; border-radius:50%; top:-20px }
+.milestones .passed::before,.milestones [aria-current]::before { background:var(--color-gold); border-color:var(--color-gold) }
+.milestones svg { width:19px; height:19px; stroke-width:1.7 }
+.milestones button:hover,.milestones [aria-current] { color:var(--color-gold) }
+.milestones [aria-current] { font-weight:700 }
+.orbits footer { color:#93a1b3; font-size:12px; margin-top:15px }
+.orbits footer a { display:flex; align-items:center; white-space:nowrap; gap:4px }
+body:has(.orbits.expanded) { overflow:hidden }
+.orbits.expanded { position:fixed; z-index:25; inset:0; width:100%; background:#090e14; overflow:auto; padding:0 }
+.expanded .orbit-heading,.expanded footer { display:none }
+.expanded .flight-deck { border:0; border-radius:0; display:flex; flex-direction:column; min-height:100dvh }
+.expanded .flight-display { flex:1 }
+@media(max-width:1150px) {
+  .orbits { width:94% }
+  .flight-timeline { padding-inline:12px }
+  .flight-data { padding:22px }
+  .milestones button { font-size:11px }
+}
+@media(max-width:960px) {
+  .flight-display { grid-template-columns:1fr 296px }
+  .flight-data { padding:19px }
+  .flight-data nav { gap:12px }
+  .flight-data a { font-size:12px }
+  .program-steps button { padding:5px 4px }
+  .flight-data .program small { font-size:12px }
+  .warp span { display:none }
+  .milestones button { font-size:10px; letter-spacing:-.03em }
+  .tracking { font-size:10px }
+  .orbit-hint { font-size:11px }
+}
+@media(max-width:820px) {
+  .orbits { width:92% }
+  .flight-display { display:contents }
+  .flight-deck { display:flex; flex-direction:column }
+  .space { height:clamp(345px,60vw,480px) }
+  .expanded .space { flex:1 0 52vh }
+  .flight-data { order:3; border-top:1px solid var(--border); border-left:none; padding:22px }
+  .flight-data p { min-height:0 }
+  .flight-data nav { gap:22px }
+  .flight-data a { font-size:14px }
+  .flight-timeline { padding:16px }
+  .transport { flex-wrap:wrap; gap:10px; padding:0; justify-content:space-between; margin-bottom:5px }
+  .transport-buttons { gap:2px }
+  .elapsed { padding:0; border:0 }
+  .elapsed output { font-size:21px }
+  .elapsed span { font-size:10px }
+  .warp button { padding:7px 8px }
+  .milestones { display:flex; gap:4px; overflow:auto; scrollbar-width:thin; scrollbar-color:#495666 transparent; padding-bottom:5px }
+  .milestones button { flex:none; font-size:11px; width:73px; gap:4px }
+  .milestones button:before { display:none }
+  .milestones [aria-current] { background:#ffba5410; border-radius:6px }
+  .rail { margin-inline:7px }
+  .orbits footer { flex-wrap:wrap }
+}
+@media(max-width:660px) {
+  .orbit-heading h1 { font-size:26px }
+  .orbit-heading { padding:18px 0 }
+  .orbit-heading .back { font-size:12px; gap:5px }
+  .orbit-heading .back span span { display:none }
+  .space { height:clamp(325px,88vw,400px) }
+  .camera-select,.expand-view { top:12px }
+  .camera-select { left:12px; font-size:12px }
+  .expand-view,.camera-tools { right:12px }
+  .camera-tools { bottom:12px }
+  .orbit-hint { left:12px; bottom:14px; width:120px; line-height:1.45 }
+  .orbit-hint b { display:none }
+  .warp { width:100%; justify-content:space-between; gap:0 }
+  .warp button { flex:1; padding-inline:4px; font-size:12px }
+  .viewport [data-tag] { font-size:10px }
+  [data-tag=base] small { font-size:10px }
+  .flight-timeline { padding:13px }
+  .flight-data { padding:18px }
+  .flight-data nav { gap:15px }
+  .flight-data a { font-size:13px }
+}
+@media(max-width:380px) {
+  .elapsed b { display:none }
+  .flight-data a { font-size:12px }
+  .flight-data nav { gap:10px }
+  .orbit-heading h1 { font-size:22px }
+  .program-steps { position:static; margin-top:8px }
+}
+[data-tag=base].left span { left:auto; right:58px; text-align:right }
+[data-tag=base].left span::before { left:auto; right:-72px; transform-origin:left; transform:rotate(-45deg) }
+.transport-buttons .play[aria-label=Replay] svg { fill:none }
+@media(max-width:660px) {
+  .orbit-hint { width:155px }
+  .orbit-hint b { display:block; font-size:0 }
+  .craft-tag { margin-left:32px }
+  .craft-tag.left { margin-left:-32px }
+  .craft-tag::before { width:26px; left:-27px; top:14px; transform:rotate(-55deg) }
+  .craft-tag.left::before { transform:rotate(55deg) }
+  [data-tag=base] span { left:16px; top:44px }
+  [data-tag=base] span::before { width:34px; left:-35px; transform:rotate(72deg) }
+}
+.flight-data h2 .term { font:500 13px Plex,monospace; letter-spacing:.04em; vertical-align:middle }
+.elapsed .term { color:inherit }
+@media(min-width:821px) and (max-width:1070px) {
+  .milestones button { font-size:clamp(9px,1.08vw,11px) }
+}
+@media(min-width:661px) and (max-width:960px) {
+  [data-tag=base] span { top:48px; left:22px }
+  [data-tag=base] span:before { width:42px; left:-43px; transform:rotate(69deg) }
+}
+@media(max-width:660px) {
+  [data-tag=base].left span:before { width:58px; right:-61px; transform:rotate(-36deg) }
+}
