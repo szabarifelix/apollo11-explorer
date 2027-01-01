@@ -54,7 +54,19 @@ async function smoke(win) {
   assert.equal(await evaluate('location.hash'), '#/computers?chapter=6')
   assert.equal(await evaluate('!!document.querySelector("dialog[open]")'), false)
   // Pointer entry followed by the physical Enter key must submit the verb.
+  win.show()
+  win.focus()
+  win.webContents.focus()
   await evaluate("document.querySelector('.keypad').scrollIntoView({block:'center'})")
+  await evaluate(`(() => {
+    window.__dskyClicks = []
+    window.__recordDskyClick = e => {
+      const button = e.target.closest('.keypad [data-key]')
+      if (button) window.__dskyClicks.push(button.dataset.key)
+    }
+    document.addEventListener('click', window.__recordDskyClick)
+  })()`)
+  let entered = ''
   for (const key of 'V35') {
     const point = await evaluate(`(() => {
       const rect = document.querySelector('[data-key="${key}"]').getBoundingClientRect()
@@ -63,10 +75,34 @@ async function smoke(win) {
     for (const type of ['mouseDown', 'mouseUp']) {
       win.webContents.sendInputEvent({ type, ...point, button: 'left', clickCount: 1 })
     }
+    entered += key
+    await until(`window.__dskyClicks.join('') === '${entered}'`)
   }
   await visible('[aria-label="VERB 35"]')
-  for (const type of ['keyDown', 'keyUp']) win.webContents.sendInputEvent({ type, keyCode: 'Enter' })
-  await visible('[aria-label="PROG 88"]')
+  // Use the browser input protocol so Enter behaves consistently on macOS and Linux.
+  const input = win.webContents.debugger
+  input.attach('1.3')
+  try {
+    await input.sendCommand('Input.dispatchKeyEvent', {
+      type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13,
+      nativeVirtualKeyCode: 13, text: '\r', unmodifiedText: '\r',
+    })
+    await input.sendCommand('Input.dispatchKeyEvent', {
+      type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13,
+      nativeVirtualKeyCode: 13,
+    })
+    await visible('[aria-label="PROG 88"]')
+  } catch (error) {
+    console.error('DSKY state', await evaluate(`JSON.stringify({
+      clicks: window.__dskyClicks,
+      active: document.activeElement && document.activeElement.outerHTML.slice(0, 240),
+      display: [...document.querySelectorAll('.dsky .digits')].map(e => e.getAttribute('aria-label'))
+    })`))
+    throw error
+  } finally {
+    input.detach()
+    await evaluate("document.removeEventListener('click', window.__recordDskyClick)")
+  }
   await click('.craft a[href*="craft=lm"]')
   await visible('.craft a[href*="craft=lm"][aria-current]')
   await visible('[aria-label="NOUN 36"]')
