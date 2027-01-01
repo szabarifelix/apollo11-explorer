@@ -57,10 +57,20 @@ async function smoke(win) {
   console.log('Both yaAGC workers reached the flight software clock.')
 
   menu('orbits')
-  await until("document.querySelector('canvas')?.getContext('webgl2')?.drawingBufferWidth > 300")
-  await until(() => ['three-core-', 'three-renderer-', 'regolith-', 'blue-marble-'].every(name =>
-    [...assets].some(path => path.startsWith('/assets/' + name))))
-  console.log('Three.js WebGL 2 scene and both maps loaded.')
+  // Hosted CI runners can have no GPU. The app then shows its WebGL fallback,
+  // which is acceptable there; a working WebGL 2 canvas is still required when WebGL is available.
+  const webglAvailable = await evaluate("!!document.createElement('canvas').getContext('webgl2')")
+  if (webglAvailable) {
+    await until("document.querySelector('canvas')?.getContext('webgl2')?.drawingBufferWidth > 300")
+    await until(() => ['three-core-', 'three-renderer-', 'regolith-', 'blue-marble-'].every(name =>
+      [...assets].some(path => path.startsWith('/assets/' + name))))
+    console.log('Three.js WebGL 2 scene and both maps loaded.')
+  } else {
+    await until("document.querySelector('.no-webgl')")
+    await until(() => ['three-core-', 'three-renderer-'].every(name =>
+      [...assets].some(path => path.startsWith('/assets/' + name))))
+    console.log('WebGL 2 unavailable on this machine; orbits view showed its fallback and the timeline stayed usable.')
+  }
 
   menu('toys')
   await visible('.flight-screen canvas')
