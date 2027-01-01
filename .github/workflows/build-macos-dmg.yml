@@ -1,0 +1,59 @@
+name: Build macOS DMG
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:computers
+      - run: npm run test:toys
+      - run: npm run test:orbits
+
+      - name: Package unsigned universal disk image
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npx electron-builder --mac dmg --universal --publish never
+
+      - name: Verify both architectures, disk image and offline app
+        run: |
+          contents="release/mac-universal/Apollo 11 Explorer.app/Contents"
+          lipo "$contents/MacOS/Apollo 11 Explorer" -verify_arch x86_64 arm64
+          hdiutil verify release/*.dmg
+          APOLLO_ARCHIVE="$PWD/$contents/Resources/app.asar" npm run test:electron -- --use-angle=swiftshader --enable-unsafe-swiftshader
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Apollo-11-Explorer-universal
+          path: release/*.dmg
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Publish tagged release
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*.dmg
+          fail_on_unmatched_files: true
+          body: |
+            **Apollo 11 Explorer for Mac** runs offline on Apple silicon and Intel Macs.
+
+            1. Download the universal DMG, open it and drag Apollo 11 Explorer into Applications.
+            2. Eject the disk image and launch the app from Applications.
+            3. This build is unsigned and hasn't been notarized by Apple. Only continue if you trust this download. Right-click Apollo 11 Explorer.app and choose **Open**. If macOS still blocks it, go to **System Settings → Privacy & Security → Open Anyway** after the first launch attempt, then confirm **Open**.
+
+            See [Apple's instructions for opening an unsigned app](https://support.apple.com/en-us/102445).

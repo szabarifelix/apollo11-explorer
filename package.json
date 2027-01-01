@@ -3,6 +3,10 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "productName": "Apollo 11 Explorer",
+  "description": "Explore Apollo 11 with the guidance computers, orbital replay and original flight software.",
+  "author": "Felix Szabari",
+  "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -10,25 +14,57 @@
     "ingest": "node scripts/ingest.mjs",
     "test:computers": "node --experimental-strip-types scripts/test-computers.mjs",
     "test:orbits": "node --experimental-strip-types scripts/test-orbits.mjs",
-    "test:toys": "node --experimental-strip-types scripts/test-toys.mjs"
+    "test:toys": "node --experimental-strip-types scripts/test-toys.mjs",
+    "start": "electron .",
+    "test:electron": "electron scripts/test-electron.cjs",
+    "dist:mac": "npm run build && electron-builder --mac dmg --universal --publish never"
   },
-  "dependencies": {
+  "devDependencies": {
     "@fontsource-variable/inter": "^6.0.2",
     "@fontsource-variable/space-grotesk": "^6.0.2",
     "@fontsource/ibm-plex-mono": "^6.0.2",
-    "lucide-react": "^1.98.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "three": "^0.188.0"
-  },
-  "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^5.2.0",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "lucide-react": "^1.98.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5",
+    "three": "^0.188.0",
     "typescript": "^5.9.3",
     "vite": "^7.3.8"
+  },
+  "build": {
+    "appId": "com.szabarifelix.apollo11explorer",
+    "productName": "Apollo 11 Explorer",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.education",
+      "icon": "build/icon.png",
+      "identity": null,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ]
+    },
+    "dmg": {
+      "title": "Apollo 11 Explorer",
+      "artifactName": "Apollo-11-Explorer-${version}-universal.dmg"
+    }
   }
 }

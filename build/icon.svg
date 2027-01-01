@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Apollo 11 Explorer</title>
+  <defs>
+    <linearGradient id="space" x2=".28" y2="1">
+      <stop stop-color="#21374a"/>
+      <stop offset=".5" stop-color="#0b1828"/>
+      <stop offset="1" stop-color="#050913"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".25" y2="1">
+      <stop stop-color="#658394"/>
+      <stop offset=".5" stop-color="#203346"/>
+      <stop offset="1" stop-color="#111e2c"/>
+    </linearGradient>
+    <linearGradient id="moon" x1=".2" y1=".1" x2=".67" y2="1">
+      <stop stop-color="#fffdec"/>
+      <stop offset=".36" stop-color="#dce8dd"/>
+      <stop offset=".8" stop-color="#80a6b0"/>
+      <stop offset="1" stop-color="#466b83"/>
+    </linearGradient>
+    <radialGradient id="glass" cx=".52" cy=".45" r=".59">
+      <stop stop-color="#113d37"/>
+      <stop offset=".76" stop-color="#062026"/>
+      <stop offset="1" stop-color="#0d3641"/>
+    </radialGradient>
+    <linearGradient id="trail" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#ef542c"/>
+      <stop offset=".5" stop-color="#ff9d39"/>
+      <stop offset="1" stop-color="#ffda77"/>
+    </linearGradient>
+    <filter id="glow" x="-.8" y="-.4" width="2.6" height="1.8">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <path id="tile" d="M512 100c198 0 297 0 354 58s58 156 58 354 0 297-58 354-156 58-354 58-297 0-354-58-58-156-58-354 0-297 58-354 156-58 354-58Z"/>
+    <path id="one" d="M-25-103l30-23h20v105L0-4l-25-17ZM-25 16L0 0l25 16v98l-14 12h-36Z"/>
+    <g id="pair" transform="translate(550 439) skewX(-5)">
+      <use xlink:href="#one" x="-60"/>
+      <use xlink:href="#one" x="60"/>
+    </g>
+    <path id="star" d="M0-46C5-9 9-5 41 0 9 5 5 9 0 46-5 9-9 5-41 0-9-5-5-9 0-46Z"/>
+    <path id="orbit" d="M163 744C203 831 833 583 864 363"/>
+  </defs>
+
+  <use xlink:href="#tile" y="10" opacity=".3" filter="url(#glow)"/>
+  <use xlink:href="#tile" fill="url(#space)" stroke="url(#metal)" stroke-width="6"/>
+  <g fill="#eafff8">
+    <use xlink:href="#star" transform="translate(271 267) scale(.93)"/>
+    <use xlink:href="#star" transform="translate(794 726) scale(.72)"/>
+    <circle cx="206" cy="429" r="7"/>
+    <circle cx="364" cy="186" r="6"/>
+    <circle cx="701" cy="221" r="8"/>
+    <circle cx="674" cy="810" r="7"/>
+    <circle cx="286" cy="822" r="5"/>
+  </g>
+
+  <!-- The return leg passes behind the lunar limb. -->
+  <path d="M163 744C130 661 350 458 627 375 832 314 864 323 864 363" fill="none" stroke="#cf6232" stroke-width="15"/>
+  <circle cx="512" cy="507" r="274" fill="url(#glass)" stroke="#345568" stroke-width="5"/>
+  <path d="M684 293A275 275 0 1 0 689 717C530 804 358 674 358 504 358 340 522 219 684 293Z" fill="url(#moon)"/>
+  <g fill="#4a7182" opacity=".33" transform="rotate(18 512 507)">
+    <ellipse cx="296" cy="504" rx="33" ry="48"/>
+    <ellipse cx="332" cy="583" rx="17" ry="21"/>
+    <ellipse cx="313" cy="395" rx="13" ry="22" transform="rotate(25 313 395)"/>
+    <ellipse cx="390" cy="694" rx="28" ry="18" transform="rotate(36 390 694)"/>
+  </g>
+  <use xlink:href="#pair" fill="#24ff83" filter="url(#glow)" opacity=".85"/>
+  <use xlink:href="#pair" fill="#86ffb5"/>
+  <use xlink:href="#orbit" stroke="#071a23" stroke-width="52" fill="none"/>
+  <use xlink:href="#orbit" stroke-linecap="round" stroke="url(#trail)" stroke-width="28" fill="none"/>
+  <circle cx="856" cy="387" r="37" fill="#ffb951" filter="url(#glow)"/>
+  <circle cx="856" cy="387" r="31" fill="#fff5c9" stroke="#ffb54b" stroke-width="9"/>
+</svg>

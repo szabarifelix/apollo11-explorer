@@ -34,7 +34,7 @@ export default function About() {
     <div className="copy credits space-y-5">
       <h2>Flight software & emulator</h2>
       <p>The MIT Instrumentation Laboratory wrote the flight software. Paul Fjeld digitized the MIT Museum listings with arrangements by Deborah Douglas. Volunteers at <a href="https://www.ibiblio.org/apollo/">Virtual AGC</a> and <a href="https://github.com/chrislgarry/Apollo-11/tree/d2474c779319edc653d745d397222b99431ca57f">Chris Garry’s Apollo-11 archive</a> transcribed and checked them.</p>
-      <p>The <a href="#/code/ignition">Code Tour</a> includes the archive’s 175 assembly files for both spacecraft under its <a href="./notices/apollo-11.txt">Public Domain Mark 1.0</a>. The files include editorial notes from transcription. The tour’s plain-English explanations were written for this project.</p>
+      <p>The <a href="#/code/ignition">Code Tour</a> includes the archive’s 175 assembly files for both spacecraft under its <a download={!!window.apollo} href="./notices/apollo-11.txt">Public Domain Mark 1.0</a>. The files include editorial notes from transcription. The tour’s plain-English explanations were written for this project.</p>
       <p>The executable programs come from <a href={info.ropes}>Virtual AGC</a> via Michael Karl Franzl’s <a href={info.port}>webAGC</a>. We use its WebAssembly build of <a href={info.source}>yaAGC</a> by Ronald S. Burkey and contributors, distributed without warranty under the GNU General Public License, version 2 or later.</p>
       <div className="flex flex-wrap gap-3">
         {['COPYING','source.tar.gz','worker.js'].map((file,i)=><a key={file} className="btn text-sm" href={'./yaagc/'+file} download><Download size={16}/>{['GPL v2 · COPYING','Emulator source.tar.gz','DSKY worker.js'][i]}</a>)}
@@ -56,8 +56,8 @@ export default function About() {
       <p>The panoramic banner and computer drawing are AI-generated illustrations. The drawing is based on the <a href="https://www.ibiblio.org/apollo/Documents/agcis_30_block_ii_agc.pdf">Block II study guide</a>. The terrain, planets, spacecraft models and game graphics are drawn in code.</p>
       <h2>Local licenses & notices</h2>
       <p>The fonts use the SIL Open Font License 1.1. Lucide icons use ISC and MIT terms. The remaining libraries below use MIT licenses.</p>
-      <div className="flex flex-wrap gap-x-6 gap-y-2">{notices.map(([name,file])=><a key={file} href={`./notices/${file}.txt`}>{name}</a>)}</div>
-      <p className="text-sm text-muted">The complete static build runs from a local web server without an internet connection. External references are optional reading.</p>
+      <div className="flex flex-wrap gap-x-6 gap-y-2">{notices.map(([name,file])=><a key={file} download={!!window.apollo} href={`./notices/${file}.txt`}>{name}</a>)}</div>
+      <p className="text-sm text-muted">All activities and listings work offline. External references are optional reading.{window.apollo && ' They open in your default browser. License links save local copies.'}</p>
     </div>
   </section>
 }
